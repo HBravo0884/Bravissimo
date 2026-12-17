@@ -3,7 +3,8 @@ import { lessonsFor, weeksFor } from "../../data/select";
 import { practiceDays } from "../../../shared/records";
 import { longDate } from "../../../shared/dates";
 import { href } from "../../router";
-import { Empty } from "../../components/ui";
+import { Empty, MusicLabel } from "../../components/ui";
+import { GAME_BY_ID } from "../../games/registry";
 import type { Student } from "../../../shared/types";
 
 /** The time axis: every lesson, sheet, report and practice row, newest first. Nothing is overwritten. */
@@ -83,10 +84,16 @@ export function History({ student }: { student: Student }) {
               .map((p) => (
                 <li key={p.id} className="list-row static">
                   <span className="grow">
-                    {p.date} {p.game}
+                    {p.date} {GAME_BY_ID[p.game as keyof typeof GAME_BY_ID]?.name ?? p.game}
+                    {p.summary.slow?.length ? (
+                      <span className="block muted small">
+                        Look again: <MusicLabel text={p.summary.slow.join("; ")} />
+                      </span>
+                    ) : null}
                   </span>
                   <span className="muted small">
                     {Math.round(p.minutes)} min · {p.summary.correct} of {p.summary.attempts}
+                    {p.game === "triads" ? " right the first time" : ""}
                     {p.summary.fiveInARow.length ? ` · five in a row: ${p.summary.fiveInARow.join(", ")}` : ""}
                   </span>
                 </li>

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { isBlackKey, letterOfWhiteKey } from "../music/pitch";
 
-export type KeyMark = "good" | "bad" | "hint";
+/** good/bad/hint for answers; root (green) and tone (red) for the theory book's colouring. */
+export type KeyMark = "good" | "bad" | "hint" | "root" | "tone";
 
 interface Props {
   /** Lowest C shown (MIDI). */

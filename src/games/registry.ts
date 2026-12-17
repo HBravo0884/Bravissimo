@@ -1,6 +1,7 @@
 import type { GameId } from "./types";
 import { RHYTHM_LEVELS } from "../music/rhythm";
 import { FLASH_GAMES } from "./flash";
+import { TRIAD_STAGES, TRIAD_VARIANTS, triadItemLabel } from "./triads";
 
 export interface GameInfo {
   id: GameId;
@@ -60,6 +61,16 @@ export const GAMES: GameInfo[] = [
     variants: FLASH_GAMES.keys.variants,
     variantLabel: "Clef",
   },
+  {
+    id: "triads",
+    name: "Major and minor triads",
+    tagline: "The theory book's triads sheet: build, count, colour and name. Each answer is checked as you go.",
+    codes: ["TH"],
+    slot: 1,
+    stages: TRIAD_STAGES.map((s) => ({ name: s.name, blurb: s.blurb })),
+    variants: TRIAD_VARIANTS,
+    variantLabel: "Exercises",
+  },
 ];
 
 export const GAME_BY_ID = Object.fromEntries(GAMES.map((g) => [g.id, g])) as Record<GameId, GameInfo>;
@@ -71,6 +82,7 @@ export function itemLabel(game: GameId, item: string): string {
     const m = GAME_BY_ID.rhythm.variants.find((v) => v.id === mode)?.label ?? mode;
     return `${RHYTHM_LEVELS[Number(rung)]?.name ?? item} · ${m}`;
   }
+  if (game === "triads") return triadItemLabel(item);
   return FLASH_GAMES[game].itemLabel(item);
 }
 

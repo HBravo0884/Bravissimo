@@ -1,4 +1,4 @@
-export type GameId = "notes" | "rhythm" | "intervals" | "keys";
+export type GameId = "notes" | "rhythm" | "intervals" | "keys" | "triads";
 export type Format = "sprint" | "steady";
 
 /** [correct, attempts, total response ms] */

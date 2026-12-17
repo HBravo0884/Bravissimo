@@ -888,6 +888,16 @@ svg.staff.grand {
 .key-hint rect {
   fill: #ded4fb !important;
 }
+.key-root rect {
+  fill: var(--key-green) !important;
+}
+.key-tone rect {
+  fill: var(--key-red) !important;
+}
+.key-root .key-label,
+.key-tone .key-label {
+  fill: #fff;
+}
 .key-label {
   fill: #6b6577;
   font-size: 13px;
@@ -1430,3 +1440,94 @@ dialog.sheet.wide { width: min(760px, calc(100vw - 24px)); }
 .tracker-note p {
   margin: 6px 0 0;
 }
+
+/* ============================ triads sheet game ============================ */
+.triads-play .stage.triads-stage {
+  flex: 0 0 auto;
+  min-height: 0;
+  justify-content: flex-start;
+  gap: 10px;
+  text-align: center;
+}
+.triads-prompt {
+  font-family: var(--font-display);
+  font-size: clamp(19px, 4.8vw, 24px);
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--ink);
+  max-width: 34ch;
+}
+.slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 92px));
+  gap: 10px;
+  justify-content: center;
+  margin-top: 4px;
+}
+.slots.single {
+  grid-template-columns: minmax(0, 220px);
+}
+.slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 8px 8px;
+  border-radius: 12px;
+  border: 1.5px dashed var(--line-2);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+}
+.slot.on {
+  border-style: solid;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.slot-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.slot-note {
+  font-size: 26px;
+  font-weight: 750;
+  min-height: 32px;
+}
+.pen {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pen::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+.pen-root::before {
+  background: var(--key-green);
+}
+.pen-tone::before {
+  background: var(--key-red);
+}
+.answer[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.answers.two {
+  grid-template-columns: 1fr 1fr;
+}
+.answers.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+.answers.six {
+  grid-template-columns: repeat(6, 1fr);
+}
+.answers.two .answer,
+.answers.three .answer {
+  font-size: 18px;
+}
+.block { display: block; }

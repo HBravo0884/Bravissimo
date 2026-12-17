@@ -3,6 +3,7 @@ import { apiBase, store } from "../data/store";
 import { GAMES, GAME_BY_ID, itemLabel } from "../games/registry";
 import { FlashRound, type RoundResult } from "../games/FlashRound";
 import { RhythmRound, type RhythmMode, type RhythmResult } from "../games/RhythmRound";
+import { TriadsRound } from "../games/TriadsRound";
 import type { GameId, ItemStat } from "../games/types";
 import { RHYTHM_LEVELS } from "../music/rhythm";
 import { unlockAudio } from "../music/audio";
@@ -10,7 +11,7 @@ import { getPref, setPref } from "../prefs";
 import { packetFor } from "../../shared/levelup";
 import { isoDate } from "../../shared/dates";
 import { href } from "../router";
-import { Icon, Segmented } from "../components/ui";
+import { Icon, MusicLabel, Segmented } from "../components/ui";
 
 interface Setup {
   stage: number;
@@ -35,7 +36,7 @@ export function Practice({ token, game }: { token: string; game: string }) {
   const [setup, setSetup] = useState<Setup>(() => getPref<Setup>(`setup.${g}`, { stage: 0, variant: info.variants[0].id, input: "pad", bpm: 76 }));
   const [round, setRound] = useState(0);
   const [phase, setPhase] = useState<"choose" | "play" | "done">("choose");
-  const [result, setResult] = useState<(RoundResult & { cleared?: number[] }) | null>(null);
+  const [result, setResult] = useState<(RoundResult & { cleared?: number[]; second?: number; missed?: string[] }) | null>(null);
   const [sent, setSent] = useState<"" | "sent" | "queued" | "try">("");
   const history = getPref<Record<string, ItemStat>>(`history.${g}`, {});
 
@@ -50,7 +51,7 @@ export function Practice({ token, game }: { token: string; game: string }) {
     return g === "rhythm" ? `Subdivide ${String(setup.stage + 1).padStart(2, "0")}, ${variant}` : `${info.name}, ${stage}, ${variant}`;
   };
 
-  const finish = async (r: RoundResult & { cleared?: number[]; bpm?: number }) => {
+  const finish = async (r: RoundResult & { cleared?: number[]; bpm?: number; second?: number; missed?: string[] }) => {
     setResult(r);
     setPhase("done");
     if (r.bpm) save({ ...setup, bpm: r.bpm });
@@ -90,7 +91,9 @@ export function Practice({ token, game }: { token: string; game: string }) {
 
   if (phase === "play") {
     const play =
-      g === "rhythm" ? (
+      g === "triads" ? (
+        <TriadsRound key={round} stage={setup.stage} variant={setup.variant} history={history} onFinish={(r) => void finish(r)} onQuit={() => setPhase("choose")} />
+      ) : g === "rhythm" ? (
         <RhythmRound key={round} rung={setup.stage} mode={setup.variant as RhythmMode} initialBpm={setup.bpm} alreadyCleared={false} onFinish={(r: RhythmResult) => void finish(r)} onQuit={() => setPhase("choose")} />
       ) : (
         <FlashRound key={round} config={{ game: g, stage: setup.stage, variant: setup.variant, format: "steady", input: setup.input, midi: false }} history={history} onFinish={(r) => void finish(r)} onQuit={() => setPhase("choose")} />
@@ -112,9 +115,23 @@ export function Practice({ token, game }: { token: string; game: string }) {
         {phase === "done" && result && (
           <section className="card pad stack-sm">
             <h2>{info.name}</h2>
-            <p>
-              {result.correct} of {result.attempts} right. Best run: {result.bestStreak} in a row.
-            </p>
+            {g === "triads" ? (
+              <>
+                <p>
+                  {result.correct} of {result.attempts} right the first time
+                  {result.second ? `, ${result.second} more the second time` : ""}. Best run: {result.bestStreak} in a row.
+                </p>
+                {(result.missed?.length ?? 0) > 0 && (
+                  <p className="small">
+                    Look at these again: <MusicLabel text={(result.missed ?? []).map((k) => itemLabel(g, k)).join("; ")} />.
+                  </p>
+                )}
+              </>
+            ) : (
+              <p>
+                {result.correct} of {result.attempts} right. Best run: {result.bestStreak} in a row.
+              </p>
+            )}
             {(result.cleared?.length ?? 0) > 0 || result.bestStreak >= 5 ? <p className="good-text">Five in a row at {setting()}. Show me at your lesson.</p> : null}
             <p className="small muted">
               {Math.max(1, Math.round(result.durationMs / 60000))} min.{" "}
