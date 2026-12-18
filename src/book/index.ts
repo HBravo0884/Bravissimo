@@ -7,6 +7,10 @@ import { T04 } from "./t04";
 import { T05 } from "./t05";
 import { T06 } from "./t06";
 import { T13 } from "./t13";
+import { T07 } from "./t07";
+import { T08 } from "./t08";
+import { T09 } from "./t09";
+import { T10 } from "./t10";
 
 /**
  * Every chapter of the theory book that has a Skills Check, in the book's order
@@ -20,7 +24,7 @@ export interface BookEntry {
   game: string | null;
 }
 
-const READY: Record<string, Chapter> = Object.fromEntries([T00, N1, T01, T03, T04, T05, T06, T13].map((c) => [c.code, c]));
+const READY: Record<string, Chapter> = Object.fromEntries([T00, N1, T01, T03, T04, T05, T06, T13, T07, T08, T09, T10].map((c) => [c.code, c]));
 
 const TOC: [string, string, number, number][] = [
   ["T00", "Find the Notes", 8, 14],

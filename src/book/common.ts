@@ -1,5 +1,5 @@
 import { midiOf, parsePitch, type Letter } from "../music/pitch";
-import { keyNames, letterAbove, mod12, noteName, parseNote, pc, spellAbove, triadMidis, type Quality, type Spelled } from "../music/triads";
+import { keyNames, letterAbove, mod12, noteName, parseNote, pc, spellAbove, triad, triadMidis, type Quality, type Spelled } from "../music/triads";
 import type { Given } from "./model";
 
 /** The book's interval table: keys in between, black and white, never the two you play. */
@@ -96,3 +96,23 @@ export const qualityOfNumeral = (numeral: string): Quality => KEY_QUALITIES[NUME
 
 /** MIDI notes of a chord, root at or above `lowest`. */
 export const chordMidis = (root: Spelled, q: Quality, lowest = 55) => triadMidis(root, q, lowest);
+
+/** MIDI of notes stacked upward, each above the last, the first at or above `from`. */
+export function stackUp(ns: Spelled[], from = 57): number[] {
+  let last = from - 1;
+  return ns.map((n) => {
+    let m = from + mod12(pc(n) - from);
+    while (m <= last) m += 12;
+    last = m;
+    return m;
+  });
+}
+
+/** A triad in a position, bottom to top: 0 root position, 1 first inversion, 2 second inversion. */
+export const inPosition = (root: Spelled, q: Quality, pos: number): Spelled[] => {
+  const t = triad(root, q);
+  return [...t.slice(pos), ...t.slice(0, pos)];
+};
+
+export const POSITION_NAME = ["root position", "first inversion", "second inversion"] as const;
+export const POSITION_SHORT = ["root", "first", "second"] as const;

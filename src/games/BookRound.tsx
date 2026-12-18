@@ -351,7 +351,7 @@ export function BookRound({
 
   const slotLabels = a.kind === "notes" || a.kind === "seq" ? (a.labels ?? Array.from({ length: n }, (_, i) => (n === 1 ? "Answer" : String(i + 1)))) : [];
   // Long answers (a scale, a tune) go in one row; the wheel's eleven stops in two.
-  const slotCols = n === 1 ? "minmax(0, 220px)" : n > 8 ? "repeat(6, minmax(0, 60px))" : `repeat(${n}, minmax(0, ${n > 4 ? 46 : 92}px))`;
+  const slotCols = a.kind === "notes" && a.cols ? `repeat(${a.cols}, minmax(0, 60px))` : n === 1 ? "minmax(0, 220px)" : n > 8 ? "repeat(6, minmax(0, 60px))" : `repeat(${n}, minmax(0, ${n > 4 ? 46 : 92}px))`;
 
   const numbers = a.kind === "number" ? Array.from({ length: a.to - (a.from ?? 0) + 1 }, (_, i) => (a.from ?? 0) + i) : [];
 
@@ -408,7 +408,7 @@ export function BookRound({
         )}
 
         {(a.kind === "notes" || a.kind === "seq") && (
-          <div className={`slots ${n === 1 ? "single" : ""} ${n > 4 ? "many" : ""}`} role="group" aria-label="Your answer" style={{ gridTemplateColumns: slotCols }}>
+          <div className={`slots ${n === 1 ? "single" : ""} ${n > 4 ? "many" : ""} ${a.kind === "notes" && a.cols ? "rows" : ""}`} role="group" aria-label="Your answer" style={{ gridTemplateColumns: slotCols }}>
             {Array.from({ length: n }, (_, i) => {
               const v = a.kind === "notes" ? (slots[i] ? noteName(slots[i] as Spelled) : "") : (seq[i] ?? "");
               return (
@@ -548,7 +548,7 @@ export function BookRound({
 
       {a.kind === "seq" && (
         <div className="stack-sm">
-          <div className="answers tokens">
+          <div className={`answers tokens ${a.tokens.some((t) => t.length > 4) ? "wide" : ""}`}>
             {a.tokens.map((tok) => (
               <button key={tok} type="button" className="answer" disabled={final} onClick={() => putToken(tok)}>
                 <MusicLabel text={tok} />

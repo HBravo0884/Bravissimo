@@ -1582,6 +1582,12 @@ dialog.sheet.wide { width: min(760px, calc(100vw - 24px)); }
 .answers.tokens .answer.token-back {
   font-size: 15px;
 }
+.answers.tokens.wide {
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+}
+.answers.tokens.wide .answer {
+  font-size: 17px;
+}
 .answers.choices-book {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1634,4 +1640,19 @@ dialog.sheet.wide { width: min(760px, calc(100vw - 24px)); }
 }
 .book-play .slots.single .slot-note {
   min-height: 28px;
+}
+/* Note slots set in rows (a chord in every position): one row per position, kept short. */
+.book-play .slots.rows {
+  row-gap: 3px;
+}
+.book-play .slots.rows .slot {
+  padding: 1px 1px 2px;
+  gap: 0;
+}
+.book-play .slots.rows .slot-label {
+  font-size: 10px;
+}
+.book-play .slots.rows .slot-note {
+  font-size: 18px;
+  min-height: 22px;
 }

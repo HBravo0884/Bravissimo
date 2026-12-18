@@ -12,8 +12,8 @@ import { keyNames, mod12, noteName, parseNote, pc, sameNote, type Spelled } from
  */
 
 export type Answer =
-  /** Write notes: one slot each. anyName takes either name of a key; anyOrder takes them in any order. */
-  | { kind: "notes"; notes: Spelled[]; labels?: string[]; anyName?: boolean; anyOrder?: boolean }
+  /** Write notes: one slot each. anyName takes either name of a key; anyOrder takes them in any order; cols sets the slots in rows. */
+  | { kind: "notes"; notes: Spelled[]; labels?: string[]; anyName?: boolean; anyOrder?: boolean; cols?: number }
   /** A count or a number: buttons from `from` to `to`. */
   | { kind: "number"; n: number; from?: number; to: number }
   /** One choice from a list; any of `right` is right. */
