@@ -1,5 +1,8 @@
 /* ============================== tokens ============================== */
-/* The studio's teal house theme (theory sheets and the Weekly, 31 August onward). */
+/* "Keys and ink" (Hector's pick, 18 Dec 2026): white paper like the white keys, black ink like the black keys,
+   the studio teal only for what is pressed: where you are, what is right, how far you got.
+   One face, Atkinson Hyperlegible Next. Square corners, no shadows, no tinted fills, no gradients.
+   The component rules for this look are in keys.css, loaded after this file. */
 :root {
   color-scheme: light;
   --c1: #097c87;
@@ -17,39 +20,41 @@
   --key-orange: #f45020;
   --key-blue: #1c7294;
 
-  --paper: #f0f7f8;
+  --paper: #ffffff;
   --surface: #ffffff;
-  --sunk: #e4f0f1;
-  --ink: #0d2e32;
-  --ink-2: #48737a;
-  --ink-3: #4f767c;
-  --line: #d4eaec;
-  --line-2: #b6d6d9;
+  --sunk: #ececec;
+  --ink: #111111;
+  --ink-2: #3b3b3b;
+  --ink-3: #4a4a4a;
+  --line: #111111;
+  --line-2: #111111;
   --accent: #097c87;
   --accent-hover: #065e68;
-  --accent-soft: #dff0f2;
+  --accent-soft: #ffffff;
   --on-accent: #ffffff;
-  --peach: #e07a50;
-  --peach-soft: #fdede4;
-  --peach-ink: #9c4a22;
-  --good: #1b6d5e;
-  --good-soft: #e1f1ec;
-  --bad: #b4231f;
-  --bad-soft: #fbe4e3;
+  --peach: #111111;
+  --peach-soft: #ffffff;
+  --peach-ink: #111111;
+  --good: #097c87;
+  --good-soft: #ffffff;
+  --bad: #c62521;
+  --bad-soft: #ffffff;
   --warn: #7f5500;
-  --warn-soft: #fbf1d4;
-  --shadow: 0 1px 2px rgba(13, 46, 50, 0.06), 0 10px 28px -16px rgba(13, 46, 50, 0.25);
+  --warn-soft: #ffffff;
+  --shadow: none;
+  --hairpin-empty: #dcdcdc;
 
   --s1: #097c87;
   --s2: #e07a50;
   --s3: #1b6d5e;
   --s4: #1c7294;
-  --grid: #d4eaec;
-  --axis: #48737a;
+  --grid: #d0d0d0;
+  --axis: #3b3b3b;
 
-  --font-ui: "Public Sans Variable", "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Fraunces Variable", "Fraunces", Georgia, serif;
-  --radius: 14px;
+  --font-ui: "Atkinson Hyperlegible Next Variable", "Atkinson Hyperlegible Next", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-ui);
+  --rule: 2px solid var(--line);
+  --radius: 0px;
   --gutter: 16px;
   --nav-h: 64px;
 }
@@ -57,66 +62,68 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --paper: #0c1a1d;
-    --surface: #132a2e;
-    --sunk: #0f2225;
-    --ink: #e4f1f2;
-    --ink-2: #9dc0c5;
-    --ink-3: #8fb3b8;
-    --line: #244449;
-    --line-2: #335b60;
+    --paper: #121212;
+    --surface: #121212;
+    --sunk: #2a2a2a;
+    --ink: #f2f2f2;
+    --ink-2: #cfcfcf;
+    --ink-3: #c2c2c2;
+    --line: #f2f2f2;
+    --line-2: #f2f2f2;
     --accent: #3db8c2;
     --accent-hover: #5cc8d1;
-    --accent-soft: #17363a;
-    --on-accent: #0c1a1d;
-    --peach: #f2a07b;
-    --peach-soft: #3a2419;
-    --peach-ink: #f4ae8d;
-    --good: #5fc2a9;
-    --good-soft: #163731;
+    --accent-soft: #121212;
+    --on-accent: #121212;
+    --peach: #f2f2f2;
+    --peach-soft: #121212;
+    --peach-ink: #f2f2f2;
+    --good: #3db8c2;
+    --good-soft: #121212;
     --bad: #f08a86;
-    --bad-soft: #3a1c1b;
+    --bad-soft: #121212;
     --warn: #e9c463;
-    --warn-soft: #3a2f14;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px -14px rgba(0, 0, 0, 0.7);
+    --warn-soft: #121212;
+    --shadow: none;
+    --hairpin-empty: #3a3a3a;
     --s1: #3db8c2;
     --s2: #f2a07b;
     --s3: #5fc2a9;
     --s4: #6fb0d6;
-    --grid: #244449;
-    --axis: #9dc0c5;
+    --grid: #3a3a3a;
+    --axis: #cfcfcf;
   }
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --paper: #0c1a1d;
-  --surface: #132a2e;
-  --sunk: #0f2225;
-  --ink: #e4f1f2;
-  --ink-2: #9dc0c5;
-  --ink-3: #8fb3b8;
-  --line: #244449;
-  --line-2: #335b60;
+  --paper: #121212;
+  --surface: #121212;
+  --sunk: #2a2a2a;
+  --ink: #f2f2f2;
+  --ink-2: #cfcfcf;
+  --ink-3: #c2c2c2;
+  --line: #f2f2f2;
+  --line-2: #f2f2f2;
   --accent: #3db8c2;
   --accent-hover: #5cc8d1;
-  --accent-soft: #17363a;
-  --on-accent: #0c1a1d;
-  --peach: #f2a07b;
-  --peach-soft: #3a2419;
-  --peach-ink: #f4ae8d;
-  --good: #5fc2a9;
-  --good-soft: #163731;
+  --accent-soft: #121212;
+  --on-accent: #121212;
+  --peach: #f2f2f2;
+  --peach-soft: #121212;
+  --peach-ink: #f2f2f2;
+  --good: #3db8c2;
+  --good-soft: #121212;
   --bad: #f08a86;
-  --bad-soft: #3a1c1b;
+  --bad-soft: #121212;
   --warn: #e9c463;
-  --warn-soft: #3a2f14;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px -14px rgba(0, 0, 0, 0.7);
+  --warn-soft: #121212;
+  --shadow: none;
+  --hairpin-empty: #3a3a3a;
   --s1: #3db8c2;
   --s2: #f2a07b;
   --s3: #5fc2a9;
   --s4: #6fb0d6;
-  --grid: #244449;
-  --axis: #9dc0c5;
+  --grid: #3a3a3a;
+  --axis: #cfcfcf;
 }
 
 /* ============================== base ============================== */
@@ -888,6 +895,20 @@ svg.staff.grand {
 .key-hint rect {
   fill: #ded4fb !important;
 }
+.key-root rect {
+  fill: var(--key-green) !important;
+}
+.key-tone rect {
+  fill: var(--key-red) !important;
+}
+.key-pick rect {
+  fill: var(--accent) !important;
+}
+.key-root .key-label,
+.key-tone .key-label,
+.key-pick .key-label {
+  fill: #fff;
+}
 .key-label {
   fill: #6b6577;
   font-size: 13px;
@@ -1429,4 +1450,217 @@ dialog.sheet.wide { width: min(760px, calc(100vw - 24px)); }
 
 .tracker-note p {
   margin: 6px 0 0;
+}
+
+/* ============================ triads sheet game ============================ */
+.triads-play .stage.triads-stage {
+  flex: 0 0 auto;
+  min-height: 0;
+  justify-content: flex-start;
+  gap: 10px;
+  text-align: center;
+}
+.triads-prompt {
+  font-family: var(--font-display);
+  font-size: clamp(19px, 4.8vw, 24px);
+  font-weight: 650;
+  line-height: 1.25;
+  color: var(--ink);
+  max-width: 34ch;
+}
+.triads-play .slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 92px));
+  gap: 10px;
+  justify-content: center;
+  margin-top: 4px;
+}
+.triads-play .slots.single {
+  grid-template-columns: minmax(0, 220px);
+}
+.triads-play .slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 8px 8px;
+  border-radius: 12px;
+  border: 1.5px dashed var(--line-2);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+}
+.triads-play .slot.on {
+  border-style: solid;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.triads-play .slot-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.triads-play .slot-note {
+  font-size: 26px;
+  font-weight: 750;
+  min-height: 32px;
+}
+.pen {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pen::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+.pen-root::before {
+  background: var(--key-green);
+}
+.pen-tone::before {
+  background: var(--key-red);
+}
+.answer[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.answers.two {
+  grid-template-columns: 1fr 1fr;
+}
+.answers.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+.answers.six {
+  grid-template-columns: repeat(6, 1fr);
+}
+.answers.two .answer,
+.answers.three .answer {
+  font-size: 18px;
+}
+.block { display: block; }
+
+/* ============================ theory book chapters ============================ */
+.key-dot {
+  fill: #6b6577;
+  pointer-events: none;
+}
+.key-root .key-dot,
+.key-tone .key-dot {
+  fill: #fff;
+}
+.book-staff {
+  display: flex;
+  justify-content: center;
+}
+.book-staff svg.staff {
+  width: auto;
+  max-width: 100%;
+  height: 120px;
+}
+.book-staff.grand svg.staff {
+  height: 190px;
+}
+.triads-play .slots.many {
+  gap: 4px;
+}
+.triads-play .slots.many .slot {
+  min-width: 0;
+  padding: 4px 1px 6px;
+}
+.triads-play .slots.many .slot-label {
+  font-size: 11px;
+}
+.triads-play .slots.many .slot-note {
+  font-size: 19px;
+}
+.answers.tokens {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+  gap: 8px;
+}
+.answers.tokens .answer {
+  padding-left: 2px;
+  padding-right: 2px;
+}
+.answers.tokens .answer.token-back {
+  font-size: 15px;
+}
+.answers.tokens.wide {
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+}
+.answers.tokens.wide .answer {
+  font-size: 17px;
+}
+.answers.choices-book {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.answers.choices-book.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.book-list {
+  display: grid;
+  gap: 8px;
+}
+.book-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.book-list a,
+.book-list .book-later {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  text-decoration: none;
+  color: inherit;
+}
+.book-list .code {
+  font-weight: 800;
+  min-width: 1.6em;
+  text-align: right;
+  color: var(--teal, #097c87);
+}
+.at-lesson {
+  border-left: 3px solid var(--line, #d9d4e4);
+  padding-left: 10px;
+}
+.book-later {
+  color: var(--ink-3);
+}
+.book-play .answers.choices-book .answer {
+  font-size: 17px;
+  min-height: 52px;
+  padding: 6px 8px;
+}
+.book-play .triads-stage {
+  gap: 8px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.book-play .slots.single .slot {
+  padding: 4px 8px 6px;
+}
+.book-play .slots.single .slot-note {
+  min-height: 28px;
+}
+/* Note slots set in rows (a chord in every position): one row per position, kept short. */
+.book-play .slots.rows {
+  row-gap: 3px;
+}
+.book-play .slots.rows .slot {
+  padding: 1px 1px 2px;
+  gap: 0;
+}
+.book-play .slots.rows .slot-label {
+  font-size: 10px;
+}
+.book-play .slots.rows .slot-note {
+  font-size: 18px;
+  min-height: 22px;
 }

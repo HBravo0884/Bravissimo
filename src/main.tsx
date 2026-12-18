@@ -1,8 +1,8 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "@fontsource-variable/fraunces";
-import "@fontsource-variable/public-sans";
+import "@fontsource-variable/atkinson-hyperlegible-next";
 import "./styles/app.css";
+import "./styles/keys.css";
 import { App } from "./App";
 
 createRoot(document.getElementById("root")!).render(

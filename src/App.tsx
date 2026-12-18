@@ -3,7 +3,7 @@ import { href, useRoute } from "./router";
 import { store, studioSnapshot, useSync } from "./data/store";
 import { setMuted } from "./music/audio";
 import { applyTheme, getPref, setPref, type Theme } from "./prefs";
-import { Icon, Logo } from "./components/ui";
+import { Icon } from "./components/ui";
 import { SyncBadge } from "./components/SyncBadge";
 import { Today } from "./pages/Today";
 import { Capture } from "./pages/Capture";
@@ -122,8 +122,7 @@ export function App() {
       <div className="band" aria-hidden="true" />
       <header className="topbar">
         <a className="brand" href={href("/")} aria-label="Bravissimo, today">
-          <Logo />
-          <span>Bravissimo</span>
+          <span className="wordmark">Bravissimo</span>
         </a>
         {sync.mode === "demo" && <span className="pill pill-peach">{studioSnapshot() ? "Snapshot" : "Demo studio"}</span>}
         <nav className="topnav" aria-label="Main">
