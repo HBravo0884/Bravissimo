@@ -2,7 +2,7 @@ import { noteName, sameNote, spellAbove, triad, type Spelled } from "../music/tr
 import type { BookItem, Chapter, Given } from "./model";
 import { sp, stackUp } from "./common";
 
-/** Sus Chords (T16), book pages 161 to 167. Answers: Skills Check Key page 39. */
+/** Sus Chords (T16), book pages 161 to 167. Answers: Skills Check Key pages 39 and 40. */
 
 const said = (ns: Spelled[]) => ns.map(noteName).join(" ");
 type Sus = "4" | "2" | "7";

@@ -3,7 +3,7 @@ import type { BookItem, Chapter, Given } from "./model";
 import { sp, stackUp } from "./common";
 import { GAPS, parseSymbol, seventh, SEVENTH_NAME, symbolOf, type Seventh } from "./t08";
 
-/** ii V7 I in Major and Minor (T15), book pages 154 to 160. Answers: Skills Check Key page 38. */
+/** ii V7 I in Major and Minor (T15), book pages 154 to 160. Answers: Skills Check Key pages 37 and 38. */
 
 const said = (ns: Spelled[]) => ns.map(noteName).join(" ");
 /** The three chords of a ii V I: in a major key m7, 7, maj7; in a minor key ø, 7, m7. */

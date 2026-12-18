@@ -3,7 +3,7 @@ import type { BookItem, Chapter, Given } from "./model";
 import { sp, stackUp } from "./common";
 import { parseSymbol, seventh } from "./t08";
 
-/** Voice Leading (T12), book pages 147 to 153. Answers: Skills Check Key page 37. */
+/** Voice Leading (T12), book pages 147 to 153. Answers: Skills Check Key pages 35 and 36. */
 
 const said = (ns: Spelled[]) => ns.map(noteName).join(" ");
 const notesOf = (s: string) => s.split("-").map(sp);

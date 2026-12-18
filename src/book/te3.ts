@@ -2,7 +2,7 @@ import { noteName, sameNote, spellAbove, type Spelled } from "../music/triads";
 import type { BookItem, Chapter, Given } from "./model";
 import { sp, stackUp } from "./common";
 
-/** The Jazz Left Hand (TE3), book pages 175 to 181. Answers: Skills Check Key page 41. */
+/** The Jazz Left Hand (TE3), book pages 175 to 181. Answers: Skills Check Key pages 43 and 44. */
 
 const said = (ns: Spelled[]) => ns.map(noteName).join(" ");
 const DEG: Record<string, [number, number]> = {

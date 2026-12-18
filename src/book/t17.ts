@@ -2,7 +2,7 @@ import { noteName, sameNote, spellAbove, type Spelled } from "../music/triads";
 import type { BookItem, Chapter, Given } from "./model";
 import { sp, stackUp } from "./common";
 
-/** Extensions: 9, 11 and 13 (T17), book pages 168 to 174. Answers: Skills Check Key page 40. */
+/** Extensions: 9, 11 and 13 (T17), book pages 168 to 174. Answers: Skills Check Key pages 41 and 42. */
 
 const said = (ns: Spelled[]) => ns.map(noteName).join(" ");
 /** Degrees above a root as [letter steps, half steps]: 9 is the 2nd, 11 the 4th, 13 the 6th. */

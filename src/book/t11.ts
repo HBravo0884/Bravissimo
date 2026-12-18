@@ -3,7 +3,7 @@ import type { BookItem, BookStep, Chapter, Given } from "./model";
 import { majorOf, MAJOR_SEMIS, scaleFrom, sp, stackUp } from "./common";
 import { seventh } from "./t08";
 
-/** The Modes (T11), book pages 118 to 146. Answers: Skills Check Key pages 30 to 36. */
+/** The Modes (T11), book pages 118 to 146. Answers: Skills Check Key pages 30 to 34. */
 
 export type Mode = "ion" | "dor" | "phr" | "lyd" | "mix" | "aeo" | "loc";
 const ORDER: Mode[] = ["ion", "dor", "phr", "lyd", "mix", "aeo", "loc"];
