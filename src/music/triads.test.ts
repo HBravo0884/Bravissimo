@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { keysBetween, namesOf, neighbour, parseNote, parseNotes, qualityOf, triad, triadMidis, type Quality } from "./triads";
+import { keyNames, keysBetween, namesOf, neighbour, parseNote, parseNotes, qualityOf, triad, triadMidis, type Quality } from "./triads";
 import { check, NEW_POOLS, parseItem, roundItems, SHEET_ITEMS, answerText, type TriadKind } from "../games/triads";
 import { seededRng } from "../games/scoring";
 
@@ -64,6 +64,28 @@ describe("triads, every other letter", () => {
 
   it("places root position on the keys", () => {
     expect(triadMidis(N("D"), "maj", 60)).toEqual([62, 66, 69]);
+  });
+});
+
+describe("marking notes on piano keys", () => {
+  const names = (m: number) => namesOf(keyNames(m));
+  it("gives each key its plain name first, then its other name", () => {
+    expect(names(62)).toBe("D");
+    expect(names(66)).toBe("F♯ G♭");
+    expect(names(61)).toBe("C♯ D♭");
+    expect(names(64)).toBe("E F♭");
+    expect(names(60)).toBe("C B♯");
+    expect(names(65)).toBe("F E♯");
+    expect(names(71)).toBe("B C♭");
+  });
+  it("can reach every note of every answer, sheet and new, by tapping a key once or twice", () => {
+    for (const id of [...Object.values(SHEET_ITEMS), ...Object.values(NEW_POOLS)].flat()) {
+      const item = parseItem(id);
+      if (item.kind !== "build" && item.kind !== "spell") continue;
+      const notes = triad(item.root, item.q);
+      const keys = triadMidis(item.root, item.q, 60);
+      notes.forEach((n, i) => expect(keyNames(keys[i]).some((k) => k.letter === n.letter && k.acc === n.acc)).toBe(true));
+    }
   });
 });
 

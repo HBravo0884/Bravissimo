@@ -59,6 +59,17 @@ export function namesOf(notes: Spelled[]): string {
   return notes.map(noteName).join(" ");
 }
 
+/**
+ * The names a piano key can take with at most one sharp or flat: the plain
+ * letter first, then the sharp, then the flat. C♯ key: C♯, D♭. E key: E, F♭.
+ */
+export function keyNames(midi: number): Spelled[] {
+  const out: Spelled[] = [];
+  for (const acc of [0, 1, -1])
+    for (const letter of LETTERS) if (pc({ letter, acc }) === mod12(midi)) out.push({ letter, acc });
+  return out;
+}
+
 /** "D", "F#", "F♯", "Bb", "B♭", "Db" (a letter, then sharps or flats). */
 export function parseNote(s: string): Spelled {
   const m = /^([A-Ga-g])([#♯]*|[b♭]*)$/.exec(s.trim());

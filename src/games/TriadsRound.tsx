@@ -3,7 +3,7 @@ import type { ItemStat } from "./types";
 import type { RoundResult } from "./FlashRound";
 import { addStat } from "./scoring";
 import { answerText, check, parseItem, prompt, roundItems, type TriadAnswer, type TriadItem, type Verdict } from "./triads";
-import { midiAtOrAbove, mod12, neighbour, noteName, pc, QUALITY_NAME, triadMidis, type Quality, type Spelled } from "../music/triads";
+import { keyNames, midiAtOrAbove, mod12, neighbour, noteName, pc, QUALITY_NAME, sameNote, triadMidis, type Quality, type Spelled } from "../music/triads";
 import { LETTERS, type Letter } from "../music/pitch";
 import { cue, playNotes } from "../music/audio";
 import { Piano, type KeyMark } from "../components/Piano";
@@ -47,8 +47,9 @@ function startForItem(item: TriadItem): number {
       return [a, a + mod12(pc(item.b) - pc(item.a))];
     });
   }
-  // The sheet draws its D major and D minor on a keyboard from C.
-  if (item.kind === "colour") return startFor((s) => triadMidis(item.root, item.q, s));
+  // The sheet draws its D major and D minor on a keyboard from C. Built triads get the same
+  // one-octave window, so all three keys can be marked side by side on a phone.
+  if (item.kind === "colour" || item.kind === "build" || item.kind === "spell") return startFor((s) => triadMidis(item.root, item.q, s));
   return 60;
 }
 
@@ -68,12 +69,15 @@ function soundOf(item: TriadItem): number[] {
 export function TriadsRound({
   stage,
   variant,
+  input = "pad",
   history,
   onFinish,
   onQuit,
 }: {
   stage: number;
   variant: string;
+  /** Write the notes with letter buttons, or mark them on piano keys. */
+  input?: "pad" | "piano";
   history: Record<string, ItemStat>;
   onFinish: (r: TriadsResult) => void;
   onQuit: () => void;
@@ -98,6 +102,10 @@ export function TriadsRound({
   const [pen, setPen] = useState<"root" | "tone">("root");
   const [chordQ, setChordQ] = useState<Quality | null>(null);
   const [chosen, setChosen] = useState<string | null>(null);
+  // Piano input: the key each note was marked on, and the key of the new chord's root.
+  const [slotKeys, setSlotKeys] = useState<(number | null)[]>([null, null, null]);
+  const [chosenKey, setChosenKey] = useState<number | null>(null);
+  const usePiano = input === "piano";
 
   useEffect(() => () => window.clearTimeout(pending.current), []);
 
@@ -109,6 +117,8 @@ export function TriadsRound({
     setPen("root");
     setChordQ(null);
     setChosen(null);
+    setSlotKeys([null, null, null]);
+    setChosenKey(null);
   };
 
   const finish = useCallback(
@@ -195,6 +205,7 @@ export function TriadsRound({
     const s = [...slots];
     s[at] = { letter, acc: 0 };
     setSlots(s);
+    setSlotKeys((k) => k.map((x, i) => (i === at ? null : x)));
     setLastEdited(at);
     const nextEmpty = s.findIndex((x) => x === null);
     setCursor(nextEmpty === -1 ? 3 : nextEmpty);
@@ -217,9 +228,50 @@ export function TriadsRound({
     const s = [...slots];
     s[at] = null;
     setSlots(s);
+    setSlotKeys((k) => k.map((x, i) => (i === at ? null : x)));
     setCursor(at);
     const filled = s.map((x, i) => (x ? i : -1)).filter((i) => i >= 0);
     setLastEdited(filled.length ? filled[filled.length - 1] : null);
+  };
+
+  /**
+   * Piano input. A key puts its plain name in the open slot (a black key: its sharp).
+   * The same key again gives its other name: F♯ then G♭, E then F♭, C then B♯.
+   */
+  const tapNoteKey = (m: number) => {
+    if (verdict?.final) return;
+    const names = keyNames(m);
+    const s = [...slots];
+    const k = [...slotKeys];
+    const same = k.findIndex((x) => x === m);
+    if (same >= 0 && s[same]) {
+      const cur = names.findIndex((n) => sameNote(n, s[same] as Spelled));
+      s[same] = names[(cur + 1) % names.length];
+      setSlots(s);
+      setLastEdited(same);
+      return;
+    }
+    const at = cursor;
+    if (at < 0 || at > 2) return;
+    s[at] = names[0];
+    k[at] = m;
+    setSlots(s);
+    setSlotKeys(k);
+    setLastEdited(at);
+    const nextEmpty = s.findIndex((x) => x === null);
+    setCursor(nextEmpty === -1 ? 3 : nextEmpty);
+  };
+
+  const tapRootKey = (m: number) => {
+    if (verdict?.final) return;
+    const names = keyNames(m);
+    let n = names[0];
+    if (chosenKey === m && chosen) {
+      const cur = names.findIndex((x) => noteName(x) === chosen);
+      n = names[(cur + 1) % names.length];
+    }
+    setChosenKey(m);
+    setChosen(noteName(n));
   };
 
   /* --------------------------- keyboard shortcuts --------------------------- */
@@ -238,8 +290,10 @@ export function TriadsRound({
       if (item.kind === "build" || item.kind === "spell" || item.kind === "move") {
         if (/^[a-g]$/i.test(e.key)) {
           const L = e.key.toUpperCase() as Letter;
-          if (item.kind === "move") setChosen(L);
-          else putLetter(L);
+          if (item.kind === "move") {
+            setChosen(L);
+            setChosenKey(null);
+          } else putLetter(L);
         } else if (e.key === "#") putAcc(1);
         else if (e.key === "Backspace") back();
       } else if (item.kind === "count" && /^[0-5]$/.test(e.key)) submit({ kind: "number", n: Number(e.key) });
@@ -264,8 +318,21 @@ export function TriadsRound({
     if (verdict && !verdict.ok) for (let m = a + 1; m < b; m++) countMarks[m] = "hint";
   }
 
-  const pianoMarks: Record<number, KeyMark> = item.kind === "count" ? countMarks : (marks as Record<number, KeyMark>);
   const needsNotes = item.kind === "build" || item.kind === "spell";
+  const pianoNotes = usePiano && (needsNotes || item.kind === "move");
+
+  // Notes marked on the piano: the root green and the 3 and 5 red, the book's colours.
+  // After a second miss, the right keys instead.
+  const noteMarks: Record<number, KeyMark> = {};
+  if (pianoNotes) {
+    if (final && verdict && !verdict.ok) {
+      if (needsNotes) triadMidis(item.root, item.q, start).forEach((m, i) => (noteMarks[m] = i === 0 ? "root" : "tone"));
+      if (item.kind === "move") noteMarks[midiAtOrAbove(neighbour(item.root, item.move).root, start)] = "root";
+    } else if (needsNotes) slotKeys.forEach((m, i) => m !== null && (noteMarks[m] = i === 0 ? "root" : "tone"));
+    else if (chosenKey !== null) noteMarks[chosenKey] = "root";
+  }
+
+  const pianoMarks: Record<number, KeyMark> = item.kind === "count" ? countMarks : pianoNotes ? noteMarks : (marks as Record<number, KeyMark>);
   // The sheet's recipes: major 1 3 5, minor 1 ♭3 5.
   const slotLabels = needsNotes && item.q === "min" ? ["1", "♭3", "5"] : ["1", "3", "5"];
 
@@ -351,7 +418,11 @@ export function TriadsRound({
       </div>
 
       <div className={`feedback ${verdict ? (verdict.ok ? "good" : "bad") : "idle"}`} aria-live="polite">
-        {!verdict && <span>{idleLine(item)}</span>}
+        {!verdict && (
+          <span>
+            <MusicLabel text={idleLine(item, usePiano)} />
+          </span>
+        )}
         {verdict?.ok && (
           <span>
             <Icon name="check" size={20} /> Right{tries ? " the second time" : ""}: <MusicLabel text={answerText(item)} />
@@ -383,14 +454,17 @@ export function TriadsRound({
         )}
       </div>
 
-      {(item.kind === "colour" || item.kind === "count") && (
+      {(item.kind === "colour" || item.kind === "count" || pianoNotes) && (
         <Piano
           startC={start}
           maxOctaves={1}
           marks={pianoMarks}
           disabled={final || item.kind === "count"}
           onKey={(m) => {
-            if (item.kind !== "colour" || final) return;
+            if (final) return;
+            if (needsNotes) return tapNoteKey(m);
+            if (item.kind === "move") return tapRootKey(m);
+            if (item.kind !== "colour") return;
             setMarks((x) => {
               const y = { ...x };
               if (y[m] === pen) delete y[m];
@@ -401,7 +475,27 @@ export function TriadsRound({
         />
       )}
 
-      {needsNotes && (
+      {needsNotes && usePiano && (
+        <div className="stack-sm">
+          {!final && (
+            <div className="small muted" style={{ textAlign: "center" }}>
+              <MusicLabel text="Tap a key again for its other name: F♯ or G♭." />
+            </div>
+          )}
+          <div className="btn-row">
+            <button className="btn" type="button" disabled={final} onClick={back}>
+              Back
+            </button>
+            {!final && (
+              <button className="btn btn-primary" type="button" style={{ flex: 1 }} disabled={!slots.every(Boolean)} onClick={() => submit({ kind: "notes", notes: slots as Spelled[] })}>
+                {tries ? "Check again" : "Check"}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {needsNotes && !usePiano && (
         <div className="stack-sm">
           <div className="answers letters">
             {LETTERS.map((L) => (
@@ -451,6 +545,8 @@ export function TriadsRound({
 
       {item.kind === "move" && (
         <div className="stack-sm">
+          {!usePiano && (
+            <>
           <div className="answers letters">
             {LETTERS.map((L) => (
               <button key={L} type="button" className="answer" disabled={final} aria-pressed={chosen?.[0] === L} onClick={() => setChosen(L)}>
@@ -466,6 +562,8 @@ export function TriadsRound({
               <MusicLabel text="♭" />
             </button>
           </div>
+            </>
+          )}
           <div className="answers two">
             {(["maj", "min"] as Quality[]).map((q) => (
               <button key={q} type="button" className="answer" disabled={final} aria-pressed={chordQ === q} onClick={() => setChordQ(q)}>
@@ -517,11 +615,11 @@ export function TriadsRound({
   );
 }
 
-function idleLine(item: TriadItem): string {
+function idleLine(item: TriadItem, piano: boolean): string {
   switch (item.kind) {
     case "build":
     case "spell":
-      return "Tap a letter for each note; ♯ or ♭ changes the last one.";
+      return piano ? "Tap the key for each note: the 1, then the 3, then the 5." : "Tap a letter for each note; ♯ or ♭ changes the last one.";
     case "count":
       return "Count the keys between the two marked ones.";
     case "colour":
@@ -529,6 +627,6 @@ function idleLine(item: TriadItem): string {
     case "which":
       return "Choose one.";
     case "move":
-      return "Pick the letter of the new chord, then major or minor.";
+      return piano ? "Tap the root of the new chord, then major or minor." : "Pick the letter of the new chord, then major or minor.";
   }
 }

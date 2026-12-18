@@ -33,7 +33,7 @@ export function Practice({ token, game }: { token: string; game: string }) {
   const base = teacher ? "/games" : `/f/${token}/play`;
   const g: GameId = isGame(game) ? game : "notes";
   const info = GAME_BY_ID[g];
-  const [setup, setSetup] = useState<Setup>(() => getPref<Setup>(`setup.${g}`, { stage: 0, variant: info.variants[0].id, input: "pad", bpm: 76 }));
+  const [setup, setSetup] = useState<Setup>(() => getPref<Setup>(`setup.${g}`, { stage: 0, variant: info.variants[0].id, input: g === "triads" ? "piano" : "pad", bpm: 76 }));
   const [round, setRound] = useState(0);
   const [phase, setPhase] = useState<"choose" | "play" | "done">("choose");
   const [result, setResult] = useState<(RoundResult & { cleared?: number[]; second?: number; missed?: string[] }) | null>(null);
@@ -92,7 +92,7 @@ export function Practice({ token, game }: { token: string; game: string }) {
   if (phase === "play") {
     const play =
       g === "triads" ? (
-        <TriadsRound key={round} stage={setup.stage} variant={setup.variant} history={history} onFinish={(r) => void finish(r)} onQuit={() => setPhase("choose")} />
+        <TriadsRound key={round} stage={setup.stage} variant={setup.variant} input={setup.input} history={history} onFinish={(r) => void finish(r)} onQuit={() => setPhase("choose")} />
       ) : g === "rhythm" ? (
         <RhythmRound key={round} rung={setup.stage} mode={setup.variant as RhythmMode} initialBpm={setup.bpm} alreadyCleared={false} onFinish={(r: RhythmResult) => void finish(r)} onQuit={() => setPhase("choose")} />
       ) : (
@@ -195,7 +195,7 @@ export function Practice({ token, game }: { token: string; game: string }) {
               <span>{info.variantLabel}</span>
               <Segmented label={info.variantLabel} value={setup.variant} options={info.variants.map((v) => ({ id: v.id, label: v.label }))} onChange={(v) => save({ ...setup, variant: v })} />
             </div>
-            {g === "notes" && (
+            {(g === "notes" || g === "triads") && (
               <div className="field">
                 <span>Answer with</span>
                 <Segmented
