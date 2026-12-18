@@ -1,0 +1,519 @@
+/* ============================== Keys and ink ==============================
+   Hector's pick, 18 Dec 2026, for the app and the printed theory sheets alike.
+   - Paper is white like the white keys; ink is black like the black keys.
+   - Teal marks what is pressed: where you are, what is right, how far you got.
+   - The chapter list is a keyboard on its side; progress is a crescendo hairpin that fills.
+   - Square corners, 2px rules, no shadows, no tinted fills, no gradients, no capitals for labels.
+   Tokens are in app.css; this file holds the rules that give the look its shape. */
+
+body {
+  font-size: 16.5px;
+  font-variant-numeric: tabular-nums;
+}
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+h1 {
+  line-height: 1.02;
+}
+a {
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+a.small {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* ---------- the top: a plain ink rule, the name on its hairpin ---------- */
+.band {
+  height: 6px;
+  background: var(--ink);
+}
+.band::after {
+  display: none;
+}
+.topbar {
+  background: var(--paper);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: var(--rule);
+}
+.brand {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.brand .wordmark {
+  font-size: 24px;
+  line-height: 1;
+  text-transform: lowercase;
+  padding-bottom: 9px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M0 4 L120 0.6 M0 4 L120 7.4' stroke='%23097c87' stroke-width='1.6' fill='none' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E")
+    no-repeat left bottom / 100% 8px;
+}
+@media (max-width: 719px) {
+  .brand .wordmark {
+    font-size: 22px;
+  }
+}
+.pill,
+.pill-peach {
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 3px 7px;
+  letter-spacing: 0;
+}
+.navlink {
+  border-radius: 0;
+  color: var(--ink);
+}
+.navlink:hover {
+  background: var(--sunk);
+  color: var(--ink);
+}
+.navlink[aria-current="page"] {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 -4px 0 var(--accent);
+}
+.sync-badge {
+  border-radius: 0;
+  border: 1.5px solid var(--ink);
+  background: var(--paper);
+}
+
+/* ---------- bottom bar: the open tab is a pressed key ---------- */
+@media (max-width: 719px) {
+  .bottomnav {
+    background: var(--paper);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-top: var(--rule);
+  }
+  .bottomnav a {
+    color: var(--ink);
+    font-weight: 700;
+    position: relative;
+  }
+  .bottomnav a[aria-current="page"] {
+    color: var(--accent);
+  }
+  .bottomnav a[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -2px;
+    height: 5px;
+    background: var(--accent);
+  }
+}
+
+/* ---------- no cards: content sits on the paper, sections are ruled ---------- */
+.card {
+  background: transparent;
+  border: 0;
+  border-top: var(--rule);
+  border-radius: 0;
+  box-shadow: none;
+}
+.card.pad {
+  padding-left: 0;
+  padding-right: 0;
+}
+.stage.card,
+.card.stage {
+  border-top: 0;
+}
+.eyebrow,
+.stat .k,
+.hud .label {
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ink-2);
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+/* ---------- buttons: square, black like a black key; teal only marks a state ---------- */
+.btn {
+  border-radius: 0;
+  border-width: 2px;
+  border-color: var(--ink);
+  font-weight: 700;
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn-primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.btn:disabled,
+.btn-primary:disabled {
+  background: var(--paper);
+  color: var(--ink-3);
+  border-color: var(--ink-3);
+  border-style: dashed;
+  opacity: 1;
+}
+.btn-ghost {
+  border-color: transparent;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+.btn-ghost:hover:not(:disabled) {
+  background: transparent;
+  color: var(--accent);
+}
+.btn-sm {
+  border-radius: 0;
+}
+input,
+select,
+textarea,
+.input,
+select.input,
+textarea.input,
+.mini-card,
+.code-chip,
+.daybox {
+  border-radius: 0;
+}
+
+/* a row of choices is a row of keys; the one that is on is black */
+.segmented {
+  border-radius: 0;
+  background: transparent;
+  gap: 0;
+  padding: 0;
+}
+.segmented button {
+  border-radius: 0;
+  border: var(--rule);
+  margin: 0 -2px -2px 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+}
+.segmented button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: none;
+}
+nav.row-wrap[aria-label="Games"] {
+  gap: 0;
+  padding: 0 2px 2px 0;
+}
+.pill-button {
+  border-radius: 0;
+  border: var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  margin: 0 -2px -2px 0;
+  font-weight: 700;
+  min-height: 46px;
+  box-shadow: none;
+}
+.pill-button.on {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+.stage-choice {
+  border-radius: 0;
+  border: var(--rule);
+  background: var(--paper);
+}
+.stage-choice.on {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.stage-choice.on .muted {
+  color: var(--paper);
+  opacity: 0.85;
+}
+
+/* ---------- lists, states, notes ---------- */
+.list-row,
+a.list-row:hover,
+button.list-row:hover {
+  border-radius: 0;
+}
+.chip-avatar {
+  border-radius: 0;
+}
+.banner,
+.banner.good {
+  border-radius: 0;
+  background: var(--paper);
+  border: 2px solid currentColor;
+}
+.problems li {
+  border-radius: 0;
+  border: 2px solid currentColor;
+}
+.check-first {
+  border-radius: 0;
+  background: var(--paper);
+  border: 2px dashed var(--ink);
+}
+.quote {
+  border-radius: 0;
+  background: transparent;
+  border-left: 3px solid var(--ink);
+}
+.rung,
+.skills li {
+  border-radius: 0;
+  border: var(--rule);
+}
+.rung.current {
+  border-color: var(--accent);
+  box-shadow: inset 0 5px 0 var(--accent);
+}
+.rung.cleared,
+.skills li.passed {
+  border-color: var(--accent);
+}
+.rung.needs-recheck,
+.skills li.retest {
+  border: 2px dashed var(--warn);
+}
+.rung[aria-current="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.family-block {
+  border-radius: 0;
+  border: var(--rule);
+}
+.family-block.wins {
+  border-color: var(--accent);
+}
+.family-block.adult {
+  border-style: dashed;
+}
+.family-block.write {
+  border: 2px solid var(--ink);
+}
+.song-title {
+  font-weight: 800;
+}
+.last {
+  font-style: normal;
+}
+code {
+  border-radius: 0;
+}
+
+/* ---------- the theory book list: a keyboard turned on its side ----------
+   Every chapter is a white key; black keys sit between them in the 2 and 3 pattern, chapter 1 on C. */
+.book-list {
+  gap: 0;
+  border: var(--rule);
+  border-bottom: 0;
+}
+.book-list li {
+  position: relative;
+  border-bottom: var(--rule);
+}
+.book-list a,
+.book-list .book-later {
+  display: grid;
+  grid-template-columns: 2.1em 1fr;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 8px 78px 8px 10px;
+}
+.book-list a:hover,
+.book-list a:focus-visible {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.book-list a:hover .code,
+.book-list a:hover .small,
+.book-list a:focus-visible .code,
+.book-list a:focus-visible .small {
+  color: var(--on-accent);
+}
+.book-list .code {
+  font-weight: 800;
+  font-size: 17px;
+  color: var(--ink);
+  letter-spacing: 0;
+}
+.book-list .grow b {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.book-list .grow .small {
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.book-list li:nth-child(7n + 1)::after,
+.book-list li:nth-child(7n + 2)::after,
+.book-list li:nth-child(7n + 4)::after,
+.book-list li:nth-child(7n + 5)::after,
+.book-list li:nth-child(7n + 6)::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -18px;
+  width: 62px;
+  height: 34px;
+  background: var(--ink);
+  z-index: 2;
+  pointer-events: none;
+}
+.book-list li:last-child::after {
+  display: none;
+}
+
+/* ---------- the games ---------- */
+.hud .score {
+  font-weight: 800;
+}
+/* progress through the questions: a crescendo hairpin that fills */
+.timer {
+  height: 16px;
+  border-radius: 0;
+  background: var(--hairpin-empty);
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+}
+.timer > span,
+.timer.low > span {
+  background: var(--accent);
+  transition: width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.combo .mult {
+  border-radius: 0;
+  background: transparent;
+  border: 1.5px solid var(--accent);
+}
+.triads-prompt {
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.triads-play .slot {
+  border-radius: 0;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+}
+.triads-play .slot.on {
+  border-style: solid;
+  border-color: var(--accent);
+  box-shadow: inset 0 5px 0 var(--accent);
+}
+.triads-play .slot-label {
+  color: var(--ink);
+}
+.triads-play .slot-note {
+  font-weight: 800;
+}
+.feedback {
+  border-radius: 0;
+  font-weight: 700;
+}
+.feedback.idle {
+  color: var(--ink);
+}
+.feedback.good {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.feedback.bad {
+  background: var(--paper);
+  color: var(--bad);
+  border: 2px solid var(--bad);
+}
+.answer {
+  border-radius: 0;
+  border: 2px solid var(--ink);
+  box-shadow: none;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 800;
+  transition: background 0.12s, color 0.12s, transform 0.08s;
+}
+.answer:active:not(:disabled) {
+  transform: translateY(2px);
+  background: var(--ink);
+  color: var(--paper);
+}
+.answer[data-state="good"],
+.answer[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.answer[data-state="bad"] {
+  background: var(--paper);
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+/* the piano is an object: white and black in either theme, flat and square; teal when pressed */
+.key rect {
+  transition: fill 0.12s;
+}
+.key-white rect {
+  fill: #ffffff;
+  stroke: #111111;
+  stroke-width: 1.6;
+}
+.key-black rect {
+  fill: #111111;
+  stroke: #111111;
+}
+.key-down rect,
+.key-white:active rect {
+  fill: #d6d6d6;
+}
+.key-black.key-down rect {
+  fill: #444444;
+}
+.key-good rect,
+.key-pick rect {
+  fill: var(--c1) !important;
+}
+.key-label {
+  fill: #111111;
+  font-weight: 700;
+}
+.key-black .key-label {
+  fill: #ffffff;
+}
+.key-pick .key-label,
+.key-good .key-label {
+  fill: #ffffff;
+}
+.key-bad rect {
+  fill: #c62521 !important;
+}
+.key-bad .key-label {
+  fill: #ffffff;
+}
+.key-hint rect {
+  fill: #c4c4c4 !important;
+}

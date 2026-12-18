@@ -88,7 +88,7 @@ export function Piano({ startC, maxOctaves = 2, marks = {}, onKey, disabled, lab
           .filter((k) => !k.black)
           .map((k) => (
             <g key={k.midi} className={cls(k)} onPointerDown={down(k.midi)} role="button" aria-label={letterOfWhiteKey(k.midi) ?? ""} data-midi={k.midi}>
-              <rect x={k.x + 1} y={0} width={WHITE_W - 2} height={WHITE_H} rx={5} />
+              <rect x={k.x + 1} y={0} width={WHITE_W - 2} height={WHITE_H} />
               {dots.includes(k.midi) && <circle cx={k.x + WHITE_W / 2} cy={WHITE_H - 36} r={5} className="key-dot" />}
               {labels && (
                 <text x={k.x + WHITE_W / 2} y={WHITE_H - 12} textAnchor="middle" className="key-label">
@@ -101,7 +101,7 @@ export function Piano({ startC, maxOctaves = 2, marks = {}, onKey, disabled, lab
           .filter((k) => k.black)
           .map((k) => (
             <g key={k.midi} className={cls(k)} onPointerDown={down(k.midi)} role="button" aria-label={`black key ${midiName(k.midi).replace(/-?\d+$/, "")}`} data-midi={k.midi}>
-              <rect x={k.x} y={0} width={BLACK_W} height={BLACK_H} rx={4} />
+              <rect x={k.x} y={0} width={BLACK_W} height={BLACK_H} />
             </g>
           ))}
       </svg>
