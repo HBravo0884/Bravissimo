@@ -29,7 +29,7 @@ const chartSym = (root: Spelled, q: Quality, bass: Spelled) => `${noteName(root)
 const NUMS = ["5/3", "6", "6/4"];
 
 /** The nearest position of a chord from a hand already on `start` (fewest keys moved in all). */
-function nearest(start: Spelled[], root: Spelled, q: Quality) {
+export function nearest(start: Spelled[], root: Spelled, q: Quality) {
   const from = stackUp(start, 55);
   let best = { pos: 0, cost: Infinity, notes: [] as Spelled[], midis: [] as number[] };
   const costs: number[] = [];
