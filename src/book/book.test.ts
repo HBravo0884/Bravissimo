@@ -435,6 +435,186 @@ describe("T21 The Melodic Minor Modes, against the key (page 51)", () => {
   const item7 = (k: number) => it_(`mode:C:${k}`);
 });
 
+describe("T22 Diminished and Whole-Tone Scales, against the key (page 53)", () => {
+  const ch = chapterOf("book-t22")!;
+  const it_ = (id: string) => ch.item(id);
+  const step = (name: string) => ch.steps.find((s) => s.name.startsWith(name))!.sheet;
+  it("exercises 1 to 4", () => {
+    expect(step("1 ").map((id) => names(it_(id)))).toEqual([
+      "D E G♭ A♭ B♭ C", "D E♭ F G♭ A♭ A B C", "D E F G A♭ B♭ B D♭",
+      "E♭ F G A B D♭", "E♭ E G♭ G A B♭ C D♭", "E♭ F G♭ A♭ A B C D",
+      "G A B D♭ E♭ F", "G A♭ B♭ B D♭ D E F", "G A B♭ C D♭ E♭ E G♭",
+      "A B D♭ E♭ F G", "A B♭ C D♭ E♭ E G♭ G", "A B C D E♭ F G♭ A♭",
+      "B♭ C D E G♭ A♭", "B♭ B D♭ D E F G A♭", "B♭ C D♭ E♭ E G♭ G A",
+    ]);
+    expect(step("2 ").map((id) => choiceOf(it_(id)))).toEqual(["half-whole", "whole tone", "whole-half", "whole tone", "half-whole", "whole-half"]);
+    expect(step("3 ").map((id) => it_(id).answerText)).toEqual(["Edim7, E G B♭ D♭", "F♯dim7, F♯ A C E♭", "G♯dim7, G♯ B D F", "C♯dim7, C♯ E G B♭"]);
+    expect(step("4 ").map((id) => choiceOf(it_(id)))).toEqual(["half-whole", "half-whole", "whole-half", "whole-half"]);
+  });
+  it("the pages and X1 to X4", () => {
+    expect(["scale:C:wt", "scale:C:hw", "scale:C:wh"].map((id) => names(it_(id)))).toEqual(["C D E F♯ G♯ B♭", "C D♭ D♯ E F♯ G A B♭", "C D E♭ F G♭ A♭ A B"]);
+    expect(step("X1").map((id) => it_(id).answerText)).toEqual(["D F♯ B♭", "D♭ F A and E♭ G B"]);
+    expect(it_("dimpair:D:hw").answerText).toBe("Ddim7 (D F A♭ B) and E♭dim7 (E♭ G♭ A C)");
+    expect(names(it_("dimpair:D:hw"))).toBe("D F A♭ B E♭ G♭ A C");
+    expect(step("X3").map((id) => names(it_(id)))).toEqual(["B♭ C♭ D F", "D♭ D F A♭", "E F A♭ B"]);
+    expect(check(it_("move:G:1"), notes("B♭ B D F")).ok).toBe(true);
+    expect(check(it_("move:G:1"), notes("A B C♯ E")).ok).toBe(false);
+    expect(step("X4").map((id) => names(it_(id)))).toEqual(["G A♭ B♭ B D♭ D E F", "G A B D♭ E♭ F"]);
+  });
+  it("skills", () => {
+    const fits = (set: string[]) => set.filter((id) => id.startsWith("fits:")).map((id) => choiceOf(it_(id)));
+    expect(fits(ch.skills.A)).toEqual(["half-whole", "whole tone", "whole-half", "whole tone", "half-whole", "whole-half"]);
+    expect(fits(ch.skills.B)).toEqual(["whole tone", "half-whole", "whole-half", "whole tone", "half-whole", "whole-half"]);
+    const inside = (set: string[]) => set.filter((id) => id.startsWith("inside:")).map((id) => it_(id).answerText?.split(",")[0]);
+    expect(inside(ch.skills.A)).toEqual(["Edim7", "F♯dim7", "G♯dim7", "C♯dim7"]);
+    expect(inside(ch.skills.B)).toEqual(["Bdim7", "Adim7", "Ddim7", "D♯dim7"]);
+    const hear = (set: string[]) => set.filter((id) => id.startsWith("hear:")).map((id) => choiceOf(it_(id)));
+    expect(hear(ch.skills.A)).toEqual(["major", "whole tone", "chromatic", "whole tone", "major", "chromatic"]);
+    expect(hear(ch.skills.B)).toEqual(["whole tone", "chromatic", "major", "major", "whole tone", "chromatic"]);
+    const chord = (set: string[]) => set.filter((id) => id.startsWith("chord:")).map((id) => choiceOf(it_(id)));
+    expect(chord(ch.skills.A)).toEqual(["augmented", "dim7", "7", "dim7", "augmented", "7"]);
+    expect(chord(ch.skills.B)).toEqual(["dim7", "7", "augmented", "7", "dim7", "augmented"]);
+    expect(ch.skills.B.filter((id) => id.startsWith("move:")).map((id) => names(it_(id)))).toEqual(["E♭ E G B♭", "G♭ G B♭ D♭"]);
+  });
+});
+
+describe("T23 Fourth Chords and So What Chords, against the key (page 55)", () => {
+  const ch = chapterOf("book-t23")!;
+  const it_ = (id: string) => ch.item(id);
+  const step = (name: string) => ch.steps.find((s) => s.name.startsWith(name))!.sheet;
+  it("exercises 1 to 4", () => {
+    expect(step("1 ").map((id) => it_(id).answerText)).toEqual([
+      "E A D", "E A D G B", "Em7 with the 11th", "G C F", "G C F B♭ D", "Gm7 with the 11th", "A D G", "A D G C E", "Am7 with the 11th",
+      "C F B♭", "C F B♭ E♭ G", "Cm7 with the 11th", "F B♭ E♭", "F B♭ E♭ A♭ C", "Fm7 with the 11th",
+    ]);
+    expect(step("2 ").map((id) => choiceOf(it_(id)))).toEqual(["perfect", "perfect", "tritone", "perfect", "perfect", "perfect"]);
+    // The key reads E A D G B over A as "A7sus4 with 9 and 13"; the stack holds no F sharp, so the game names it A9sus4.
+    expect(step("3 ").map((id) => choiceOf(it_(id)))).toEqual(["A9sus4", "Cmaj13", "Fmaj13♯11", "G6/9 with no 7th"]);
+    expect(step("4 ").map((id) => names(it_(id)))).toEqual([
+      "E A D", "F♯ B E", "G C♯ F♯", "G C F", "A D G", "B♭ E A", "A D G", "B E A", "C F♯ B", "C F B♭", "D G C", "E♭ A D",
+    ]);
+  });
+  it("the pages and X1 to X4", () => {
+    expect([1, 2, 3, 4, 5, 6, 7].map((k) => names(it_(`stairs:D:${k}`)))).toEqual(["D G C", "E A D", "F B E", "G C F", "A D G", "B E A", "C F B"]);
+    expect(step("X1").slice(0, 7).map((id) => names(it_(id)))).toEqual(["C F B♭ E♭", "D G C F", "E♭ A D G", "F B♭ E♭ A", "G C F B♭", "A D G C", "B♭ E♭ A D"]);
+    expect(names(it_("x1tri:C"))).toBe("E♭ F B♭");
+    expect(step("X2").map((id) => names(it_(id)))).toEqual(["C F B♭", "F B♭ E♭", "G C F"]);
+    expect(choiceOf(it_("sus:G"))).toBe("G7sus4");
+    expect(choiceOf(it_("res:G"))).toBe("C down to B");
+    expect(seqOf(it_("form:D"))).toBe("D Dorian D Dorian E♭ Dorian D Dorian");
+    expect(names(it_("sowhat:E♭"))).toBe("E♭ A♭ D♭ G♭ B♭");
+  });
+  it("skills", () => {
+    const built = (set: string[]) => set.filter((id) => id.startsWith("fourths:")).map((id) => id.slice(8));
+    expect(built(ch.skills.A)).toEqual(["E", "G", "A", "C"]);
+    expect(built(ch.skills.B)).toEqual(["F", "B♭", "D", "B"]);
+    const stairs = (set: string[], r: string) => set.filter((id) => id.startsWith(`stairs:${r}:`)).map((id) => names(it_(id)));
+    expect(stairs(ch.skills.A, "D")).toHaveLength(7);
+    expect(stairs(ch.skills.B, "G")).toEqual(["G C F", "A D G", "B♭ E A", "C F B♭", "D G C", "E A D", "F B♭ E"]);
+    expect(stairs(ch.skills.A, "E♭")).toEqual(["E♭ A♭ D♭", "F B♭ E♭", "G♭ C F"]);
+    const hear = (set: string[]) => set.filter((id) => id.startsWith("hear:")).map((id) => choiceOf(it_(id)));
+    const P4 = "perfect 4th", P5 = "perfect 5th", M3 = "major 3rd";
+    expect(hear(ch.skills.A)).toEqual([P4, M3, P5, P4, P5, M3]);
+    expect(hear(ch.skills.B)).toEqual([M3, P5, P4, P5, M3, P4]);
+    const pt = (set: string[]) => set.filter((id) => id.startsWith("pt:")).map((id) => choiceOf(it_(id)));
+    expect(pt(ch.skills.A)).toEqual(["perfect", "tritone", "perfect", "perfect", "tritone", "perfect"]);
+    expect(pt(ch.skills.B)).toEqual(["perfect", "perfect", "tritone", "perfect", "perfect", "perfect"]);
+    const bass = (set: string[]) => set.filter((id) => id.startsWith("bass:")).map((id) => choiceOf(it_(id)).replace(/[^A-G♯♭].*$/, ""));
+    expect(bass(ch.skills.A)).toEqual(["E", "C", "F", "A"]);
+    expect(bass(ch.skills.B)).toEqual(["C", "A", "E", "G"]);
+  });
+});
+
+describe("T24 Upper Structures, against the key (page 57)", () => {
+  const ch = chapterOf("book-t24")!;
+  const it_ = (id: string) => ch.item(id);
+  const step = (name: string) => ch.steps.find((s) => s.name.startsWith(name))!.sheet;
+  it("exercises 1 to 4", () => {
+    expect(step("1 ").map((id) => names(it_(id)))).toEqual([
+      "B F", "A C♯ E", "E♭ G B♭", "E G♯ B", "C♯ E G♯",
+      "A E♭", "G B D", "D♭ F A♭", "D F♯ A", "B D F♯",
+      "D A♭", "C E G", "G♭ B♭ D♭", "G B D", "E G B",
+      "F♯ C", "E G♯ B", "B♭ D F", "B D♯ F♯", "G♯ B D♯",
+      "G D♭", "F A C", "C♭ E♭ G♭", "C E G", "A C E",
+    ]);
+    expect(step("2 ").map((id) => choiceOf(it_(id)))).toEqual(["II", "♭VI", "II", "♭VI", "VI", "♯IV minor"]);
+    expect(step("3 ").map((id) => it_(id).answerText)).toEqual([
+      "D major over E B♭", "E♭ major over B F", "D major over A E♭", "G♯ minor over F♯ C", "C major over D A♭", "F major over C♯ G",
+    ]);
+    expect(step("4 ").map((id) => it_(id).answerText)).toEqual(["C", "G", "F", "D"].map((d) => `9, ♯11, 13: ${d}13♯11`));
+  });
+  it("the pages and X1 to X4", () => {
+    expect(["II", "bVI", "VI", "IVm"].map((k) => it_(`brings:C:${k}`).answerText)).toEqual([
+      "9, ♯11, 13: C13♯11", "♭13, 1, ♯9: C7♯9♭13", "13, ♭9, 3: C13♭9", "♯11, 13, ♭9: C13♭9♯11",
+    ]);
+    expect(step("X1").map((id) => names(it_(id)))).toEqual([
+      "D F♯ A E B♭", "G B D A E♭", "C E G D A♭", "F A C G D♭", "B♭ D F C G♭", "E♭ G B♭ F C♭",
+    ]);
+    expect(step("X2").map((id) => it_(id).answerText)).toEqual(["F♯ major over C♯ G", "G major over A E♭"]);
+    expect(["brings:C:bIII", "brings:C:bV"].map((id) => it_(id).answerText)).toEqual(["♯9, 5, ♭7: C7♯9", "♯11, ♭7, ♭9: C7♭9♯11"]);
+    expect(step("X4").map((id) => choiceOf(it_(id)))).toEqual(["♭VI", "II"]);
+  });
+  it("skills", () => {
+    const doms = (set: string[]) => [...new Set(set.filter((id) => id.startsWith("us:")).map((id) => id.split(":")[1]))];
+    expect(doms(ch.skills.A)).toEqual(["G", "F", "D"]);
+    expect(doms(ch.skills.B)).toEqual(["B♭", "E♭", "A"]);
+    const named = (set: string[]) => set.filter((id) => id.startsWith("name:")).map((id) => choiceOf(it_(id)));
+    expect(named(ch.skills.A)).toEqual(["II", "VI", "♭VI", "♯IV minor"]);
+    // The key lists set B as E flat, B, E major and C sharp minor over B F; II of G7 is A major, so the game plays A major.
+    expect(named(ch.skills.B)).toEqual(["♭VI", "II", "VI", "♯IV minor"]);
+    const sym = (set: string[]) => set.filter((id) => id.startsWith("sym:")).map((id) => it_(id).answerText);
+    expect(sym(ch.skills.A)).toEqual(["D major over E B♭", "E♭ major over B F", "D major over A E♭", "G♯ minor over F♯ C"]);
+    expect(sym(ch.skills.B)).toEqual(["C major over D A♭", "F major over C♯ G", "C major over G D♭", "C♯ minor over B F"]);
+    const tri = (set: string[]) => set.filter((id) => id.startsWith("tri:")).map((id) => choiceOf(it_(id)));
+    expect(tri(ch.skills.A)).toEqual(["major", "minor", "diminished", "augmented", "minor", "major"]);
+    expect(tri(ch.skills.B)).toEqual(["augmented", "major", "minor", "diminished", "major", "minor"]);
+    const inv = (set: string[]) => set.filter((id) => id.startsWith("inv:")).map((id) => names(it_(id)));
+    expect(inv(ch.skills.A)).toEqual(["D F♯ A", "F♯ A D", "A D F♯"]);
+    expect(inv(ch.skills.B)).toEqual(["G B D", "B D G", "D G B"]);
+  });
+});
+
+describe("T25 Four-Note Scales, against the key (page 59)", () => {
+  const ch = chapterOf("book-t25")!;
+  const it_ = (id: string) => ch.item(id);
+  const step = (name: string) => ch.steps.find((s) => s.name.startsWith(name))!.sheet;
+  it("exercises 1 to 4", () => {
+    expect(step("1 ").map((id) => (id.startsWith("m6:") ? names(it_(id)) : it_(id).answerText))).toEqual([
+      "C E♭ G A", "Aø", "B7alt", "D F A B", "Bø", "D♭7alt", "F A♭ C D", "Dø", "E7alt", "A C E F♯", "G♭ø", "A♭7alt", "E♭ G♭ B♭ C", "Cø", "D7alt",
+    ]);
+    expect(step("2 ").map((id) => it_(id).answerText)).toEqual(["A♭m6", "D♭m6", "Dm6", "E♭m6", "B♭m6", "Fm6"]);
+    expect(step("3 ").map((id) => it_(id).answerText)).toEqual(["Dm6, Fm6, Am6", "Cm6, E♭m6, Gm6", "Fm6, A♭m6, Cm6", "Am6, Cm6, Em6"]);
+    expect(step("4 ").map((id) => it_(id).answerText)).toEqual(["Eø, E G B♭ D", "Aø, A C E♭ G", "Dø, D F A♭ C", "Bø, B D F A"]);
+    expect(check(it_("serves:A:hd"), notes("F♯")).ok).toBe(true);
+  });
+  it("the pages and X1 to X4", () => {
+    expect(names(it_("m6:G"))).toBe("G B♭ D E");
+    expect(step("X1").map((id) => it_(id).answerText)).toEqual(["Gm6", "B♭m6", "Fm6", "A♭m6", "E♭m6", "F♯m6"]);
+    expect(seqOf(it_("snake:up"))).toBe("up down up down up down");
+    expect(step("X3").map((id) => names(it_(id)))).toEqual(["F A C D", "G B D E", "C E G A"]);
+    expect(choiceOf(it_("out:D:0"))).toBe("E♭");
+    expect(["key3:D", "key3:F", "key3:E"].map((id) => it_(id).answerText)).toEqual(["Gm6, B♭m6, Dm6", "B♭m6, D♭m6, Fm6", "Am6, Cm6, Em6"]);
+  });
+  it("skills", () => {
+    const m6s = (set: string[]) => set.filter((id) => id.startsWith("m6:")).map((id) => id.split(":")[1]);
+    expect(m6s(ch.skills.A)).toEqual(["C", "D", "F", "A", "G", "B♭", "D"]);
+    expect(m6s(ch.skills.B)).toEqual(["E♭", "G", "B♭", "E", "C", "E♭", "G"]);
+    const which = (set: string[]) => set.filter((id) => id.startsWith("which:")).map((id) => it_(id).answerText);
+    expect(which(ch.skills.A)).toEqual(["A♭m6", "D♭m6", "Dm6", "E♭m6", "B♭m6", "Fm6"]);
+    expect(which(ch.skills.B)).toEqual(["Cm6", "A♭m6", "Gm6", "Bm6", "Fm6", "B♭m6"]);
+    const turn = (set: string[]) => set.filter((id) => id.startsWith("turn:")).map((id) => it_(id).answerText?.split(",")[0]);
+    expect(turn(ch.skills.A)).toEqual(["Eø", "Aø", "Dø", "Bø"]);
+    expect(turn(ch.skills.B)).toEqual(["F♯ø", "C♯ø", "Gø", "Cø"]);
+    const hear = (set: string[]) => set.filter((id) => id.startsWith("hear:")).map((id) => choiceOf(it_(id)));
+    const [m7, hd, mM7] = ["m7", "half-diminished", "m(maj7)"];
+    expect(hear(ch.skills.A)).toEqual([m7, hd, mM7, m7, hd, mM7]);
+    expect(hear(ch.skills.B)).toEqual([hd, mM7, m7, mM7, m7, hd]);
+    expect(["key3:D", "tune:G:autumn", "key3:G", "tune:A:flyme"].map((id) => it_(id).answerText)).toEqual([
+      "Gm6, B♭m6, Dm6", "Cm6, E♭m6, Gm6", "Cm6, E♭m6, Gm6", "Dm6, Fm6, Am6",
+    ]);
+  });
+});
+
 /** The answer each item calls right, given back to it. */
 function rightGiven(item: BookItem): Given {
   const a = item.answer;
