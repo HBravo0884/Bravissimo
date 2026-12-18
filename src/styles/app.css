@@ -1615,7 +1615,8 @@ dialog.sheet.wide { width: min(760px, calc(100vw - 24px)); }
 }
 .book-list .code {
   font-weight: 800;
-  min-width: 3.2em;
+  min-width: 1.6em;
+  text-align: right;
   color: var(--teal, #097c87);
 }
 .at-lesson {

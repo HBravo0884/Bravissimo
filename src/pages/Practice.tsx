@@ -195,7 +195,7 @@ export function Practice({ token, game }: { token: string; game: string }) {
                 <li key={b.code}>
                   {b.game ? (
                     <a href={href(`${base}/${b.game}`)} onClick={() => setPhase("choose")}>
-                      <span className="code">{b.code}</span>
+                      <span className="code">{b.n}</span>
                       <span className="grow">
                         <b>
                           <MusicLabel text={b.title} />
@@ -205,7 +205,7 @@ export function Practice({ token, game }: { token: string; game: string }) {
                     </a>
                   ) : (
                     <span className="book-later">
-                      <span className="code">{b.code}</span>
+                      <span className="code">{b.n}</span>
                       <span className="grow">
                         <MusicLabel text={b.title} /> <span className="small muted">{b.pages}, coming</span>
                       </span>

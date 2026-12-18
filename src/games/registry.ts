@@ -85,7 +85,7 @@ export function gameInfo(id: string): GameInfo | undefined {
   if (!ch) return undefined;
   return {
     id: `book-${ch.id}`,
-    name: `${ch.code} ${ch.title}`,
+    name: ch.title,
     tagline: `The theory book, ${ch.pages}: each exercise, the whole page, then the Skills Check. Each answer is checked as you go.`,
     codes: ["TH"],
     slot: 1,

@@ -865,7 +865,7 @@ describe("every chapter", () => {
       it("is a game with a name and item labels", () => {
         const g = `book-${ch.id}` as const;
         expect(chapterOf(g)).toBe(ch);
-        expect(gameInfo(g)?.name).toBe(`${ch.code} ${ch.title}`);
+        expect(gameInfo(g)?.name).toBe(ch.title);
         expect(itemLabel(g, ch.steps[0].sheet[0])).toBe(ch.item(ch.steps[0].sheet[0]).label);
       });
     });

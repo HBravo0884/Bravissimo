@@ -38,7 +38,10 @@ import { TE1 } from "./te1";
  * a chapter game ("book-t00"), the triads game, or none yet.
  */
 export interface BookEntry {
+  /** Internal only: file names, ids and the teacher key use it; students never see it. */
   code: string;
+  /** The chapter's place in the book, 1 to 33: what students see instead of the code. */
+  n: number;
   title: string;
   pages: string;
   game: string | null;
@@ -82,8 +85,9 @@ const TOC: [string, string, number, number][] = [
   ["TE1", "Scale and Arpeggio Fingerings", 267, 277],
 ];
 
-export const BOOK: BookEntry[] = TOC.map(([code, title, first, last]) => ({
+export const BOOK: BookEntry[] = TOC.map(([code, title, first, last], i) => ({
   code,
+  n: i + 1,
   title,
   pages: `pages ${first} to ${last}`,
   game: code === "T02" ? "triads" : READY[code] ? `book-${code.toLowerCase()}` : null,
