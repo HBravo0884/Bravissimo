@@ -26,8 +26,8 @@ export type Answer =
 export interface Show {
   keys?: { start: number; octaves?: number; closeTop?: boolean; marks?: Record<number, KeyMark>; dots?: number[]; labels?: boolean };
   staff?: StaffSpec;
-  /** A sound with a Play button; played once when the item opens. */
-  play?: { midis: number[]; stagger?: number };
+  /** A sound with a Play button, played once when the item opens: notes one after another, or chords one after another. */
+  play?: { midis?: number[]; chords?: number[][]; stagger?: number };
 }
 
 export type Given =

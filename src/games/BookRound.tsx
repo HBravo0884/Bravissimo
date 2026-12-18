@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ItemStat } from "./types";
 import type { TriadsResult } from "./TriadsRound";
 import { addStat } from "./scoring";
-import { answerText, check, roundItems, type BookItem, type Chapter, type Given, type Verdict } from "../book/model";
+import { answerText, check, roundItems, type BookItem, type Chapter, type Given, type Show, type Verdict } from "../book/model";
 import { keyNames, mod12, noteName, pc, sameNote, type Spelled } from "../music/triads";
 import { LETTERS, type Letter } from "../music/pitch";
 import { cue, playNotes } from "../music/audio";
@@ -101,12 +101,24 @@ export function BookRound({
   }, [idx]);
 
   // A sound question plays when it opens.
+  const timers = useRef<number[]>([]);
+  const playShow = useCallback((p: NonNullable<Show["play"]>) => {
+    timers.current.forEach((x) => window.clearTimeout(x));
+    timers.current = [];
+    if (p.chords) {
+      const gap = (p.stagger ?? 0.9) * 1000;
+      p.chords.forEach((c, i) => timers.current.push(window.setTimeout(() => playNotes(c, { stagger: 0, duration: 0.85 }), i * gap)));
+    } else if (p.midis) playNotes(p.midis, { stagger: p.stagger ?? 0.5, duration: 0.9 });
+  }, []);
   useEffect(() => {
     const p = item.show?.play;
     if (!p) return;
-    const id = window.setTimeout(() => playNotes(p.midis, { stagger: p.stagger ?? 0.5, duration: 0.9 }), 350);
-    return () => window.clearTimeout(id);
-  }, [item]);
+    const id = window.setTimeout(() => playShow(p), 350);
+    return () => {
+      window.clearTimeout(id);
+      timers.current.forEach((x) => window.clearTimeout(x));
+    };
+  }, [item, playShow]);
 
   const resetInputs = (it: BookItem) => {
     const k = slotsFor(it);
@@ -243,20 +255,15 @@ export function BookRound({
   };
 
   /**
-   * A key puts its plain name in the open space (a black key: its sharp). The
-   * key you just tapped, tapped again, gives its other name: F♯ then G♭.
+   * A key puts its plain name in the open space (a black key: its sharp).
+   * "Other name" turns the last note into the same key's other name: F♯ to G♭.
+   * A tap always writes a new note, so a tune can repeat a note (G G D D).
    */
   const tapNoteKey = (m: number) => {
     if (final) return;
     const names = keyNames(m);
     const s = [...slots];
     const k = [...slotKeys];
-    if (lastEdited !== null && k[lastEdited] === m && s[lastEdited]) {
-      const cur = names.findIndex((x) => sameNote(x, s[lastEdited] as Spelled));
-      s[lastEdited] = names[(cur + 1) % names.length];
-      setSlots(s);
-      return;
-    }
     if (cursor >= n) return;
     s[cursor] = names[0];
     k[cursor] = m;
@@ -264,6 +271,16 @@ export function BookRound({
     setSlotKeys(k);
     setLastEdited(cursor);
     setCursor(firstEmpty(s));
+  };
+
+  const otherAt = editedSlot();
+  const otherNames = otherAt !== null && slots[otherAt] ? keyNames(60 + pc(slots[otherAt] as Spelled)) : [];
+  const otherName = () => {
+    if (final || otherAt === null || !slots[otherAt] || otherNames.length < 2) return;
+    const s = [...slots];
+    const cur = otherNames.findIndex((x) => sameNote(x, s[otherAt] as Spelled));
+    s[otherAt] = otherNames[(cur + 1) % otherNames.length];
+    setSlots(s);
   };
 
   const putToken = (tok: string) => {
@@ -333,7 +350,8 @@ export function BookRound({
   }
 
   const slotLabels = a.kind === "notes" || a.kind === "seq" ? (a.labels ?? Array.from({ length: n }, (_, i) => (n === 1 ? "Answer" : String(i + 1)))) : [];
-  const slotCols = n === 1 ? "minmax(0, 220px)" : `repeat(${n}, minmax(0, ${n > 4 ? 46 : 92}px))`;
+  // Long answers (a scale, a tune) go in one row; the wheel's eleven stops in two.
+  const slotCols = n === 1 ? "minmax(0, 220px)" : n > 8 ? "repeat(6, minmax(0, 60px))" : `repeat(${n}, minmax(0, ${n > 4 ? 46 : 92}px))`;
 
   const numbers = a.kind === "number" ? Array.from({ length: a.to - (a.from ?? 0) + 1 }, (_, i) => (a.from ?? 0) + i) : [];
 
@@ -384,7 +402,7 @@ export function BookRound({
         )}
 
         {show?.play && (
-          <button className="btn btn-sm" type="button" onClick={() => playNotes(show.play!.midis, { stagger: show.play!.stagger ?? 0.5, duration: 0.9 })}>
+          <button className="btn btn-sm" type="button" onClick={() => playShow(show.play!)}>
             <Icon name="play" size={16} /> Play it again
           </button>
         )}
@@ -488,6 +506,9 @@ export function BookRound({
             <button className="btn" type="button" disabled={final} onClick={back}>
               Back
             </button>
+            <button className="btn" type="button" disabled={final || otherNames.length < 2} onClick={otherName}>
+              Other name
+            </button>
             {!final && (
               <button className="btn btn-primary" type="button" style={{ flex: 1 }} disabled={!ready} onClick={checkNow}>
                 {tries ? "Check again" : "Check"}
@@ -513,7 +534,7 @@ export function BookRound({
             <button type="button" className="answer" disabled={final} onClick={() => putAcc(-1)} aria-label="flat">
               <MusicLabel text="♭" />
             </button>
-            <button type="button" className="answer" disabled={final} onClick={back}>
+            <button type="button" className="answer token-back" disabled={final} onClick={back}>
               Back
             </button>
           </div>
@@ -530,10 +551,10 @@ export function BookRound({
           <div className="answers tokens">
             {a.tokens.map((tok) => (
               <button key={tok} type="button" className="answer" disabled={final} onClick={() => putToken(tok)}>
-                {tok}
+                <MusicLabel text={tok} />
               </button>
             ))}
-            <button type="button" className="answer" disabled={final} onClick={back}>
+            <button type="button" className="answer token-back" disabled={final} onClick={back}>
               Back
             </button>
           </div>
@@ -578,7 +599,7 @@ function idleLine(item: BookItem, piano: boolean): string {
   const a = item.answer;
   switch (a.kind) {
     case "notes":
-      if (piano) return a.notes.length > 1 ? "Tap each note's key in order. Tap a key again for its other name: F♯, G♭." : "Tap the key. Tap it again for its other name: F♯, G♭.";
+      if (piano) return a.notes.length > 1 ? "Tap each note's key in order. Other name turns F♯ into G♭." : "Tap the key. Other name turns F♯ into G♭.";
       return "Tap a letter; ♯ or ♭ changes the last one.";
     case "number":
       return "Tap the number.";

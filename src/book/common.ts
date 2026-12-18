@@ -1,5 +1,5 @@
 import { midiOf, parsePitch, type Letter } from "../music/pitch";
-import { keyNames, letterAbove, mod12, noteName, parseNote, pc, type Spelled } from "../music/triads";
+import { keyNames, letterAbove, mod12, noteName, parseNote, pc, spellAbove, triadMidis, type Quality, type Spelled } from "../music/triads";
 import type { Given } from "./model";
 
 /** The book's interval table: keys in between, black and white, never the two you play. */
@@ -67,3 +67,32 @@ export function givenNote(g: Given): Spelled | null {
 export function cross<A, B>(as: readonly A[], bs: readonly B[]): [A, B][] {
   return as.flatMap((a) => bs.map((b) => [a, b] as [A, B]));
 }
+
+/* ------------------------------ keys and chords ----------------------------- */
+
+/** Seven notes up from a home, one letter each, `semis` above home. */
+export const scaleFrom = (root: Spelled, semis: readonly number[]): Spelled[] => semis.map((s, i) => spellAbove(root, i, s));
+
+export const MAJOR_SEMIS = [0, 2, 4, 5, 7, 9, 11] as const;
+export const MINOR_SEMIS = { nat: [0, 2, 3, 5, 7, 8, 10], harm: [0, 2, 3, 5, 7, 8, 11], mel: [0, 2, 3, 5, 7, 9, 11] } as const;
+export type MinorForm = keyof typeof MINOR_SEMIS;
+export const FORM_NAME: Record<MinorForm, string> = { nat: "natural", harm: "harmonic", mel: "melodic" };
+
+/** The seven notes of a major key, from home. */
+export const majorOf = (root: Spelled) => scaleFrom(root, MAJOR_SEMIS);
+
+export const NUMERALS = ["I", "ii", "iii", "IV", "V", "vi", "vii°"] as const;
+const KEY_QUALITIES: Quality[] = ["maj", "min", "min", "maj", "maj", "min", "dim"];
+
+/** "C", "Dm", "Bdim", "F♯m": chords written the way the book writes them in a key. */
+export const chordShort = (root: Spelled, q: Quality) => `${noteName(root)}${q === "maj" ? "" : q === "min" ? "m" : q}`;
+
+/** The chord on each degree of a major key. */
+export function chordsOf(key: Spelled) {
+  return majorOf(key).map((root, i) => ({ numeral: NUMERALS[i], degree: i + 1, root, q: KEY_QUALITIES[i], name: chordShort(root, KEY_QUALITIES[i]) }));
+}
+
+export const qualityOfNumeral = (numeral: string): Quality => KEY_QUALITIES[NUMERALS.indexOf(numeral as (typeof NUMERALS)[number])];
+
+/** MIDI notes of a chord, root at or above `lowest`. */
+export const chordMidis = (root: Spelled, q: Quality, lowest = 55) => triadMidis(root, q, lowest);

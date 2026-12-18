@@ -250,3 +250,148 @@ describe("T03 The Major Scale Pattern, against the key (page 8)", () => {
     expect(["wrong:A:7", "wrong:D:7", "wrong:G:6"].map((id) => choiceOf(it_(id)))).toEqual(["G♯", "C♯", "E"]);
   });
 });
+
+describe("T04 The Number System, against the key (page 10)", () => {
+  const ch = chapterOf("book-t04")!;
+  const it_ = (id: string) => ch.item(id);
+  it("exercise 1: degrees 1 2 4 5 6", () => {
+    const row = (k: string) => [1, 2, 4, 5, 6].map((d) => names(it_(`deg:${k}:${d}`))).join(" ");
+    expect(row("G")).toBe("G A C D E");
+    expect(row("D")).toBe("D E G A B");
+    expect(row("A")).toBe("A B D E F♯");
+  });
+  it("exercise 2: names and jobs", () => {
+    expect([1, 2, 3, 4, 5, 6, 7].map((d) => choiceOf(it_(`dname:${d}`)))).toEqual(["Tonic", "Supertonic", "Mediant", "Subdominant", "Dominant", "Submediant", "Leading tone"]);
+    expect(["1", "4", "5"].map((j) => choiceOf(it_(`job:${j}`)))).toEqual(["home", "the step away", "the lean"]);
+    expect([choiceOf(it_("why:dom")), choiceOf(it_("why:sub")), choiceOf(it_("why:under"))]).toEqual(["a 5th", "below home", "under"]);
+  });
+  it("exercise 3: G major's chords", () => {
+    expect(["I", "ii", "iii", "IV", "V", "vi", "vii°"].map((n) => choiceOf(it_(`ch:G:${n}`)))).toEqual(["G", "Am", "Bm", "C", "D", "Em", "F♯dim"]);
+  });
+  it("exercise 4, X1, X2, X3", () => {
+    expect(names(it_("tune:twinkle:G"))).toBe("G G D D E E D");
+    expect(names(it_("tune:twinkle:D"))).toBe("D D A A B B A");
+    expect(names(it_("tune:twinkle:A"))).toBe("A A E E F♯ F♯ E");
+    expect(["step", "3rd", "5th"].map((m) => names(it_(`mirror:G:${m}`)))).toEqual(["F♯ A", "E B", "C D"]);
+    expect(seqOf(it_("loop:G:1564"))).toBe("G D Em C");
+    expect(seqOf(it_("loop:G:251"))).toBe("Am D G");
+    expect(seqOf(it_("loop:D:1564"))).toBe("D A Bm G");
+    expect(seqOf(it_("loop:D:251"))).toBe("Em A D");
+    expect(names(it_("tune:mary:G"))).toBe("B A G A B B B");
+    expect(names(it_("tune:ode:G"))).toBe("B B C D D C B A");
+    expect(names(it_("tune:mary:D"))).toBe("F♯ E D E F♯ F♯ F♯");
+    expect(names(it_("tune:ode:D"))).toBe("F♯ F♯ G A A G F♯ E");
+  });
+  it("skills, set A and set B", () => {
+    expect(["deg:G:4", "deg:D:5", "deg:A:2", "deg:G:6"].map((id) => names(it_(id)))).toEqual(["C", "A", "B", "E"]);
+    expect(["deg:D:4", "deg:A:5", "deg:G:2", "deg:D:6"].map((id) => names(it_(id)))).toEqual(["G", "E", "A", "B"]);
+    expect(["ch:G:V", "ch:D:ii", "ch:A:IV", "ch:C:vi", "ch:G:I"].map((id) => choiceOf(it_(id)))).toEqual(["D", "Em", "D", "Am", "G"]);
+    expect(["ch:D:V", "ch:A:vi", "ch:G:ii", "ch:C:IV", "ch:A:I"].map((id) => choiceOf(it_(id)))).toEqual(["A", "F♯m", "Am", "F", "A"]);
+    expect(["G", "D", "A", "C"].map((k) => names(it_(`ofs:${k}`)))).toEqual(["G C D", "D G A", "A D E", "C F G"]);
+    expect(["mirror:D:step", "mirror:D:3rd", "mirror:D:5th", "mirror:A:step", "mirror:A:3rd", "mirror:A:5th"].map((id) => names(it_(id)))).toEqual(["C♯ E", "B F♯", "G A", "G♯ B", "F♯ C♯", "D E"]);
+    expect(["IV", "ii", "vii°", "V", "vi"].map((n) => choiceOf(it_(`case:${n}`)))).toEqual(["major", "minor", "diminished", "major", "minor"]);
+  });
+});
+
+describe("T05 The 1, 4 and 5 Chords, against the key (page 12)", () => {
+  const ch = chapterOf("book-t05")!;
+  const it_ = (id: string) => ch.item(id);
+  it("exercises 1 and 2, X1", () => {
+    expect(ch.steps[0].sheet.map((id) => names(it_(id)))).toEqual(["F A C", "G B D", "G B D", "C E G", "D F♯ A"]);
+    expect(ch.steps[3].sheet.map((id) => names(it_(id)))).toEqual(["D F♯ A", "G B D", "A C♯ E", "A C♯ E", "D F♯ A", "E G♯ B"]);
+  });
+  it("exercise 3: jobs in C and in G; both keys", () => {
+    expect(ch.steps[1].sheet.slice(0, 6).map((id) => choiceOf(it_(id)))).toEqual(["1", "4", "5", "1", "4", "5"]);
+    expect(choiceOf(it_("both"))).toBe("C Major and G Major");
+  });
+  it("exercise 4: the loops", () => {
+    expect(seqOf(it_("loop:G:1451"))).toBe("G Major C Major D Major G Major");
+    expect(seqOf(it_("loop:C:151"))).toBe("C Major G Major C Major");
+    expect(seqOf(it_("loop:G:151"))).toBe("G Major D Major G Major");
+    expect(seqOf(it_("loop:C:14151"))).toBe("C Major F Major C Major G Major C Major");
+    expect(seqOf(it_("loop:G:14151"))).toBe("G Major C Major G Major D Major G Major");
+  });
+  it("X2 and X3", () => {
+    const holds = (n: string) => (it_(`holds:${n}`).answer as { right: string[] }).right.join(" and ");
+    expect(["C", "D", "E", "F", "G", "A", "B"].map(holds)).toEqual(["1 and 4", "5", "1", "4", "1 and 5", "4", "5"]);
+    expect(["little", "howi", "wonder", "whatyou"].map((w) => choiceOf(it_(`tw:${w}`)))).toEqual(["4", "4", "1", "5"]);
+    expect(["G", "D", "C"].map((k) => names(it_(`lead:${k}`)))).toEqual(["F♯", "C♯", "B"]);
+  });
+  it("skill 6 and skill 7", () => {
+    expect(["which:G:C", "which:C:G", "which:C:C", "which:G:G"].map((id) => choiceOf(it_(id)))).toEqual(["4", "5", "1", "1"]);
+    expect(["lean:C:5", "lean:C:1", "lean:G:1", "lean:G:5"].map((id) => choiceOf(it_(id)))).toEqual(["Leaning: on 5", "Landed: on 1", "Landed: on 1", "Leaning: on 5"]);
+  });
+});
+
+describe("T06 The Circle of Fifths, against the key (page 14)", () => {
+  const ch = chapterOf("book-t06")!;
+  const it_ = (id: string) => ch.item(id);
+  it("exercise 1: counts and walks", () => {
+    expect(ch.steps[0].sheet.filter((id) => id.startsWith("count:")).map((id) => numberOf(it_(id)))).toEqual([1, 2, 3, 4, 5, 6, 1, 2, 3, 4, 5, 6]);
+    expect(ch.steps[0].sheet.filter((id) => id.startsWith("walk:")).map((id) => names(it_(id)))).toEqual(["E", "A♭", "G", "D", "B", "D♭"]);
+    expect(check(it_("walk:G:2:cw"), notes("A")).ok).toBe(true);
+    expect(check(it_("walk:A:3:cw"), notes("G♭")).ok).toBe(true);
+  });
+  it("exercise 2: the orders and six keys", () => {
+    expect(names(it_("order:sharps"))).toBe("F♯ C♯ G♯ D♯ A♯ E♯");
+    expect(names(it_("order:flats"))).toBe("B♭ E♭ A♭ D♭ G♭ C♭");
+    expect(["A", "E♭", "B", "A♭", "E", "G♭"].map((k) => names(it_(`sig:${k}`)))).toEqual(["F♯ C♯ G♯", "B♭ E♭ A♭", "F♯ C♯ G♯ D♯ A♯", "B♭ E♭ A♭ D♭", "F♯ C♯ G♯ D♯", "B♭ E♭ A♭ D♭ G♭ C♭"]);
+  });
+  it("exercise 3 and 4, X1", () => {
+    expect(["A", "E", "B", "F♯", "F", "E♭", "A♭", "G♭"].map((k) => names(it_(`newest:${k}`)))).toEqual(["G♯", "D♯", "A♯", "E♯", "B♭", "A♭", "D♭", "C♭"]);
+    expect(names(it_("scale:E"))).toBe("E F♯ G♯ A B C♯ D♯");
+    expect(names(it_("scale:B♭"))).toBe("B♭ C D E♭ F G A");
+    expect(names(it_("scale:B"))).toBe("B C♯ D♯ E F♯ G♯ A♯");
+    expect(names(it_("scale:A♭"))).toBe("A♭ B♭ C D♭ E♭ F G");
+    expect(names(it_("scale:C♯"))).toBe("C♯ D♯ E♯ F♯ G♯ A♯ B♯");
+    expect(names(it_("scale:C♭"))).toBe("C♭ D♭ E♭ F♭ G♭ A♭ B♭");
+  });
+  it("X2 and X3", () => {
+    expect(ch.steps[5].sheet.map((id) => names(it_(id)))).toEqual(["E", "B♭", "G", "D♭", "B", "F"]);
+    expect(ch.steps[6].sheet.map((id) => names(it_(id)))).toEqual(["E", "B", "D", "G", "F♯", "C"]);
+  });
+  it("skills, set A and set B", () => {
+    expect(["walk:G:2:cw", "walk:E♭:1:back", "walk:A:3:cw", "walk:F:2:back"].map((id) => it_(id).answerText)).toEqual(["A", "A♭", "F♯/G♭", "E♭"]);
+    expect(["walk:D:2:cw", "walk:A♭:1:back", "walk:C:3:back", "walk:B:1:cw"].map((id) => it_(id).answerText)).toEqual(["E", "D♭", "E♭", "F♯/G♭"]);
+    expect(["G", "D♭", "D", "B♭"].map((k) => names(it_(`newest:${k}`)))).toEqual(["F♯", "G♭", "C♯", "E♭"]);
+    expect(["E", "A♭", "F♯", "F"].map((k) => names(it_(`newest:${k}`)))).toEqual(["D♯", "D♭", "E♯", "B♭"]);
+    expect(seqOf(it_("wheel:C"))).toBe("G D A E B F♯/G♭ D♭ A♭ E♭ B♭ F");
+    expect(seqOf(it_("wheel:bottom"))).toBe("D♭ A♭ E♭ B♭ F C G D A E B");
+    expect(names(it_("scale:D♭"))).toBe("D♭ E♭ F G♭ A♭ B♭ C");
+  });
+});
+
+describe("T13 The Minor Scales, against the key (page 16)", () => {
+  const ch = chapterOf("book-t13")!;
+  const it_ = (id: string) => ch.item(id);
+  it("exercise 1: three forms from E, D and G", () => {
+    expect(ch.steps[0].sheet.map((id) => names(it_(id)))).toEqual([
+      "E F♯ G A B C D E", "E F♯ G A B C D♯ E", "E F♯ G A B C♯ D♯ E",
+      "D E F G A B♭ C D", "D E F G A B♭ C♯ D", "D E F G A B C♯ D",
+      "G A B♭ C D E♭ F G", "G A B♭ C D E♭ F♯ G", "G A B♭ C D E F♯ G",
+    ]);
+  });
+  it("exercise 2: the twins", () => {
+    expect(ch.steps[1].sheet.map((id) => it_(id).answerText)).toEqual(["E minor", "D minor", "B minor", "G minor", "D major", "E♭ major", "A major", "B♭ major"]);
+  });
+  it("exercise 3: the raised 7th, the 5 chord, the 7th on top", () => {
+    expect(ch.steps[2].sheet.map((id) => names(it_(id)))).toEqual([
+      "D♯", "B D♯ F♯", "B D♯ F♯ A",
+      "C♯", "A C♯ E", "A C♯ E G",
+      "F♯", "D F♯ A", "D F♯ A C",
+      "B", "G B D", "G B D F",
+    ]);
+  });
+  it("exercise 4 and the extras", () => {
+    expect(ch.steps[3].sheet.map((id) => choiceOf(it_(id)))).toEqual(["harmonic", "melodic", "natural", "harmonic", "melodic", "natural"]);
+    expect(names(it_("phryg:A"))).toBe("A B♭ C♯ D E F G A");
+    expect(seqOf(it_("andal:E"))).toBe("Em D C B");
+    expect(seqOf(it_("andal:D"))).toBe("Dm C B♭ A");
+    expect(names(it_("jazz:A:up"))).toBe("A B C D E F♯ G♯ A");
+    expect(names(it_("jazz:A:down"))).toBe("A G♯ F♯ E D C B A");
+  });
+  it("skills 3 and 4, set A and set B", () => {
+    expect(["twin:major:D", "twin:major:B♭", "twin:minor:F♯", "twin:minor:G"].map((id) => it_(id).answerText)).toEqual(["B minor", "G minor", "A major", "B♭ major"]);
+    expect(["C", "B", "F"].map((r) => `${names(it_(`r7:${r}`))}, ${names(it_(`five:${r}`))}`)).toEqual(["B, G B D", "A♯, F♯ A♯ C♯", "E, C E G"]);
+  });
+});
