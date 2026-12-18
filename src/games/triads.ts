@@ -37,7 +37,7 @@ export type TriadItem =
 export const TRIAD_STAGES: { name: string; blurb: string; kinds: TriadKind[] }[] = [
   { name: "Build it in letters", blurb: "Write the 1, the 3 and the 5. A sharp or flat counts: write it.", kinds: ["build"] },
   { name: "Count the keys in between", blurb: "Two notes: how many keys sit between them? Black keys count too.", kinds: ["count"] },
-  { name: "Colour it on the keys", blurb: "Root in green, the 3 and the 5 in red.", kinds: ["colour"] },
+  { name: "Color it on the keys", blurb: "Root in green, the 3 and the 5 in red.", kinds: ["colour"] },
   { name: "Which one is it?", blurb: "Count the keys in between, then pick major, minor, diminished or augmented.", kinds: ["which"] },
   { name: "Every other letter", blurb: "Extra credit X1: spell triads on black-key roots, one letter skipped each time.", kinds: ["spell"] },
   { name: "Move one note", blurb: "Extra credit X2: move one note of a major chord and name the new chord.", kinds: ["move"] },
@@ -301,7 +301,7 @@ function checkKeys(root: Spelled, q: Quality, green: number[], red: number[]): V
   if (green.length === 1 && g[0] === r && red.length === 2 && rd.includes(t) && rd.includes(f) && red.every((m) => m > green[0])) return RIGHT;
   if (green.length === 0 && red.length === 0) return miss("Root in green, the 3 and the 5 in red.");
   if (green.length !== 1) return miss("One key in green: the root. The 3 and the 5 in red.");
-  if (g[0] !== r) return rd.includes(r) ? miss("The colours are swapped: root in green, the 3 and the 5 in red.") : miss(`The root is ${noteName(root)}: it goes in green.`);
+  if (g[0] !== r) return rd.includes(r) ? miss("The colors are swapped: root in green, the 3 and the 5 in red.") : miss(`The root is ${noteName(root)}: it goes in green.`);
   if (red.length !== 2) return miss("Two keys in red: the 3 and the 5.");
   if (red.some((m) => m < green[0])) return miss("The 3 and the 5 go up from the root.");
   const otherThird = (r + (q === "maj" ? 3 : 4)) % 12;

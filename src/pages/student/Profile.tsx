@@ -6,7 +6,7 @@ import { familyUrl } from "../StudentRecord";
 
 const ACCENTS = ["#097C87", "#065E68", "#1C7294", "#1B6D5E", "#317F73", "#D22B27", "#9B1414", "#084365"];
 
-/** sRGB contrast of white text on a colour; the studio rule is 4.5:1. */
+/** sRGB contrast of white text on a color; the studio rule is 4.5:1. */
 export function whiteContrast(hex: string): number {
   const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
   if (!m) return 0;

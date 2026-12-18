@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { isBlackKey, letterOfWhiteKey, midiName } from "../music/pitch";
 
-/** good/bad/hint for answers; root (green) and tone (red) for the theory book's colouring; pick for a key you chose, not yet checked. */
+/** good/bad/hint for answers; root (green) and tone (red) for the theory book's coloring; pick for a key you chose, not yet checked. */
 export type KeyMark = "good" | "bad" | "hint" | "root" | "tone" | "pick";
 
 interface Props {

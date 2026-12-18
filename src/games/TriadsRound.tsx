@@ -321,7 +321,7 @@ export function TriadsRound({
   const needsNotes = item.kind === "build" || item.kind === "spell";
   const pianoNotes = usePiano && (needsNotes || item.kind === "move");
 
-  // Notes marked on the piano: the root green and the 3 and 5 red, the book's colours.
+  // Notes marked on the piano: the root green and the 3 and 5 red, the book's colors.
   // After a second miss, the right keys instead.
   const noteMarks: Record<number, KeyMark> = {};
   if (pianoNotes) {
@@ -406,7 +406,7 @@ export function TriadsRound({
 
         {item.kind === "colour" && (
           <Segmented
-            label="Colour"
+            label="Color"
             value={pen}
             options={[
               { id: "root", label: <span className="pen pen-root">Root: green</span> },
@@ -623,7 +623,7 @@ function idleLine(item: TriadItem, piano: boolean): string {
     case "count":
       return "Count the keys between the two marked ones.";
     case "colour":
-      return "Pick a colour, then tap the keys.";
+      return "Pick a color, then tap the keys.";
     case "which":
       return "Choose one.";
     case "move":

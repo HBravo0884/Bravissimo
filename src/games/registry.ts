@@ -66,7 +66,7 @@ export const GAMES: GameInfo[] = [
   {
     id: "triads",
     name: "Major and minor triads",
-    tagline: "The theory book's triads sheet: build, count, colour and name. Each answer is checked as you go.",
+    tagline: "The theory book's triads sheet: build, count, color and name. Each answer is checked as you go.",
     codes: ["TH"],
     slot: 1,
     stages: TRIAD_STAGES.map((s) => ({ name: s.name, blurb: s.blurb })),
