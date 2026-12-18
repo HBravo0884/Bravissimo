@@ -894,8 +894,12 @@ svg.staff.grand {
 .key-tone rect {
   fill: var(--key-red) !important;
 }
+.key-pick rect {
+  fill: var(--accent) !important;
+}
 .key-root .key-label,
-.key-tone .key-label {
+.key-tone .key-label,
+.key-pick .key-label {
   fill: #fff;
 }
 .key-label {
@@ -1457,17 +1461,17 @@ dialog.sheet.wide { width: min(760px, calc(100vw - 24px)); }
   color: var(--ink);
   max-width: 34ch;
 }
-.slots {
+.triads-play .slots {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 92px));
   gap: 10px;
   justify-content: center;
   margin-top: 4px;
 }
-.slots.single {
+.triads-play .slots.single {
   grid-template-columns: minmax(0, 220px);
 }
-.slot {
+.triads-play .slot {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1480,17 +1484,17 @@ dialog.sheet.wide { width: min(760px, calc(100vw - 24px)); }
   cursor: pointer;
   font: inherit;
 }
-.slot.on {
+.triads-play .slot.on {
   border-style: solid;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
-.slot-label {
+.triads-play .slot-label {
   font-size: 13px;
   font-weight: 700;
   color: var(--ink-2);
 }
-.slot-note {
+.triads-play .slot-note {
   font-size: 26px;
   font-weight: 750;
   min-height: 32px;
@@ -1531,3 +1535,96 @@ dialog.sheet.wide { width: min(760px, calc(100vw - 24px)); }
   font-size: 18px;
 }
 .block { display: block; }
+
+/* ============================ theory book chapters ============================ */
+.key-dot {
+  fill: #6b6577;
+  pointer-events: none;
+}
+.key-root .key-dot,
+.key-tone .key-dot {
+  fill: #fff;
+}
+.book-staff {
+  display: flex;
+  justify-content: center;
+}
+.book-staff svg.staff {
+  width: auto;
+  max-width: 100%;
+  height: 120px;
+}
+.book-staff.grand svg.staff {
+  height: 190px;
+}
+.triads-play .slots.many {
+  gap: 4px;
+}
+.triads-play .slots.many .slot {
+  min-width: 0;
+  padding: 4px 1px 6px;
+}
+.triads-play .slots.many .slot-label {
+  font-size: 11px;
+}
+.triads-play .slots.many .slot-note {
+  font-size: 19px;
+}
+.answers.tokens {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(48px, 1fr));
+  gap: 8px;
+}
+.answers.choices-book {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.answers.choices-book.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.book-list {
+  display: grid;
+  gap: 8px;
+}
+.book-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.book-list a,
+.book-list .book-later {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  text-decoration: none;
+  color: inherit;
+}
+.book-list .code {
+  font-weight: 800;
+  min-width: 3.2em;
+  color: var(--teal, #097c87);
+}
+.at-lesson {
+  border-left: 3px solid var(--line, #d9d4e4);
+  padding-left: 10px;
+}
+.book-later {
+  color: var(--ink-3);
+}
+.book-play .answers.choices-book .answer {
+  font-size: 17px;
+  min-height: 52px;
+  padding: 6px 8px;
+}
+.book-play .triads-stage {
+  gap: 8px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.book-play .slots.single .slot {
+  padding: 4px 8px 6px;
+}
+.book-play .slots.single .slot-note {
+  min-height: 28px;
+}

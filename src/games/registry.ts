@@ -2,6 +2,8 @@ import type { GameId } from "./types";
 import { RHYTHM_LEVELS } from "../music/rhythm";
 import { FLASH_GAMES } from "./flash";
 import { TRIAD_STAGES, TRIAD_VARIANTS, triadItemLabel } from "./triads";
+import { chapterOf } from "../book";
+import { BOOK_VARIANTS, chapterStages } from "../book/model";
 
 export interface GameInfo {
   id: GameId;
@@ -73,23 +75,52 @@ export const GAMES: GameInfo[] = [
   },
 ];
 
-export const GAME_BY_ID = Object.fromEntries(GAMES.map((g) => [g.id, g])) as Record<GameId, GameInfo>;
+export const GAME_BY_ID = Object.fromEntries(GAMES.map((g) => [g.id, g])) as Record<string, GameInfo | undefined>;
+
+/** A game by id: one of the five, or a chapter of the theory book ("book-t00"). */
+export function gameInfo(id: string): GameInfo | undefined {
+  const known = GAME_BY_ID[id];
+  if (known) return known;
+  const ch = chapterOf(id);
+  if (!ch) return undefined;
+  return {
+    id: `book-${ch.id}`,
+    name: `${ch.code} ${ch.title}`,
+    tagline: `The theory book, ${ch.pages}: each exercise, the whole page, then the Skills Check. Each answer is checked as you go.`,
+    codes: ["TH"],
+    slot: 1,
+    stages: chapterStages(ch),
+    variants: BOOK_VARIANTS,
+    variantLabel: "Exercises",
+  };
+}
+
+/** The name a family or the teacher sees for a game id. */
+export const gameName = (id: string) => gameInfo(id)?.name ?? id;
 
 /** Short label for one stats item, for dashboards and "practice these" lists. */
 export function itemLabel(game: GameId, item: string): string {
   if (game === "rhythm") {
     const [, rung, mode] = item.split(":");
-    const m = GAME_BY_ID.rhythm.variants.find((v) => v.id === mode)?.label ?? mode;
+    const m = GAME_BY_ID.rhythm?.variants.find((v) => v.id === mode)?.label ?? mode;
     return `${RHYTHM_LEVELS[Number(rung)]?.name ?? item} · ${m}`;
   }
   if (game === "triads") return triadItemLabel(item);
-  return FLASH_GAMES[game].itemLabel(item);
+  const ch = chapterOf(game);
+  if (ch) {
+    try {
+      return ch.item(item).label;
+    } catch {
+      return item;
+    }
+  }
+  return FLASH_GAMES[game as keyof typeof FLASH_GAMES]?.itemLabel(item) ?? item;
 }
 
 export function stageName(game: GameId, stage: number): string {
-  return GAME_BY_ID[game].stages[stage]?.name ?? `Stage ${stage + 1}`;
+  return gameInfo(game)?.stages[stage]?.name ?? `Stage ${stage + 1}`;
 }
 
 export function variantName(game: GameId, variant: string): string {
-  return GAME_BY_ID[game].variants.find((v) => v.id === variant)?.label ?? variant;
+  return gameInfo(game)?.variants.find((v) => v.id === variant)?.label ?? variant;
 }
